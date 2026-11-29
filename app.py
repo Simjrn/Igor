@@ -31,25 +31,10 @@ st.set_page_config(page_title="Igor · Language learning", page_icon="🐢", lay
 st.html("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
-:root {
-  --igor:#56b881;
-  --igor-dark:#174b35;
-  --igor-bg:#101a14;
-  --igor-panel:#19271f;
-  --igor-panel-2:#21352a;
-  --igor-text:#e5f2e9;
-  --igor-muted:#a9bdb1;
-  --igor-border:#355344;
-}
+:root { --igor:#56b881; --igor-dark:#174b35; --igor-bg:#101a14; --igor-panel:#19271f; --igor-panel-2:#21352a; --igor-text:#e5f2e9; --igor-muted:#a9bdb1; --igor-border:#355344; }
 html, body, [class*="css"] { font-family:'Nunito',sans-serif; }
-html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
-  background:var(--igor-bg) !important;
-  color:var(--igor-text) !important;
-}
-[data-testid="stSidebar"] {
-  background:var(--igor-panel) !important;
-  border-right:1px solid var(--igor-border);
-}
+html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background:var(--igor-bg) !important; color:var(--igor-text) !important; }
+[data-testid="stSidebar"] { background:var(--igor-panel) !important; border-right:1px solid var(--igor-border); }
 [data-testid="stSidebar"] * { color:var(--igor-text); }
 .block-container { max-width:760px; padding-top:1.4rem; }
 .igor-brand { color:var(--igor-text); display:flex; align-items:center; gap:12px; font-size:1.55rem; font-weight:900; }
@@ -390,6 +375,13 @@ def render_question(course: dict, question: dict, number: int, total: int, t: di
             st.rerun()
 
 
+def remember_course_selection() -> None:
+    course_ids = st.session_state.get("course_options", [])
+    selected_index = st.session_state.get("course_select", 0)
+    if 0 <= selected_index < len(course_ids):
+        st.session_state["selected_course_id"] = course_ids[selected_index]
+
+
 def render_app(cookie_manager) -> None:
     user = get_user(st.session_state.user["id"])
     if not user:
@@ -447,8 +439,17 @@ def render_app(cookie_manager) -> None:
         st.info(t["no_courses"])
         return
     labels = [f"{item.get('title', item['id'])} · {item.get('from', '?').upper()} → {item.get('to', '?').upper()}" for item in all_courses]
-    course_index = st.selectbox(t["choose_course"], range(len(all_courses)), index=0, format_func=lambda i: labels[i], key="course_select")
+    course_ids = [item["id"] for item in all_courses]
+    st.session_state["course_options"] = course_ids
+    saved_course_id = st.session_state.get("selected_course_id")
+    default_index = next((i for i, item in enumerate(all_courses) if item["id"] == saved_course_id), 0)
+    # The course widget is not rendered while a lesson is active, so Streamlit may
+    # discard its widget state. Rehydrate it from the separately stored course ID.
+    if "course_select" not in st.session_state:
+        st.session_state["course_select"] = default_index
+    course_index = st.selectbox(t["choose_course"], range(len(all_courses)), format_func=lambda i: labels[i], key="course_select", on_change=remember_course_selection)
     course = all_courses[course_index]
+    st.session_state["selected_course_id"] = course["id"]
     st.caption(course.get("description", ""))
     done = completed_ids(user["id"], course["id"])
     units = course.get("units", [])
