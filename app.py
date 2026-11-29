@@ -401,7 +401,7 @@ def render_app(cookie_manager) -> None:
     with st.sidebar:
         st.markdown(f"### 🐢 {user['username']}")
         st.markdown(f"**{user['xp']} {t['xp']}** · **🔥 {user['streak']} {t['streak']}**")
-        new_ui = st.selectbox(t["language"], ["en", "es"], index=0 if ui == "en" else 1, format_func=lambda x: "English" if x == "en" else "Español")
+        new_ui = st.selectbox(t["language"], ["en", "es"], index=0 if ui == "en" else 1, format_func=lambda x: "English" if x == "en" else "Español", key="ui_language_select")
         if new_ui != ui:
             with db() as conn:
                 conn.execute("UPDATE users SET ui_language=? WHERE id=?", (new_ui, user["id"]))
@@ -447,7 +447,8 @@ def render_app(cookie_manager) -> None:
         st.info(t["no_courses"])
         return
     labels = [f"{item.get('title', item['id'])} · {item.get('from', '?').upper()} → {item.get('to', '?').upper()}" for item in all_courses]
-    course = all_courses[st.selectbox(t["choose_course"], range(len(all_courses)), format_func=lambda i: labels[i])]
+    course_index = st.selectbox(t["choose_course"], range(len(all_courses)), index=0, format_func=lambda i: labels[i], key="course_select")
+    course = all_courses[course_index]
     st.caption(course.get("description", ""))
     done = completed_ids(user["id"], course["id"])
     units = course.get("units", [])
