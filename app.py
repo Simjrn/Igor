@@ -290,7 +290,6 @@ def render_auth(cookie_manager) -> None:
     with st.form("auth_form"):
         username = st.text_input(t["username"], max_chars=24)
         password = st.text_input(t["password"], type="password")
-        stay_signed_in = st.checkbox(t["stay_signed_in"], value=True) if mode == t["log_in"] else False
         submitted = st.form_submit_button(t["continue"], type="primary", use_container_width=True)
     if submitted:
         if mode == t["sign_up"]:
@@ -307,9 +306,8 @@ def render_auth(cookie_manager) -> None:
             user = authenticate(username, password)
             if user:
                 st.session_state.user = user
-                if stay_signed_in:
-                    token = issue_remember_token(user["id"])
-                    cookie_manager.set(SESSION_COOKIE, token, expires_at=datetime.utcnow() + timedelta(days=SESSION_DAYS))
+                token = issue_remember_token(user["id"])
+                cookie_manager.set(SESSION_COOKIE, token, expires_at=datetime.utcnow() + timedelta(days=SESSION_DAYS))
                 st.rerun()
             else:
                 st.error(t["bad_login"])
