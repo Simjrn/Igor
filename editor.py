@@ -71,4 +71,4 @@ description = st.text_input("Description", value=course["description"])
 
 for unit_item in course["units"]:
   unit = json.loads(unit_item)
-  st.expander(unit["title"], key=unit["id"]
+  st.expander(unit["title"], key=unit["id"])
