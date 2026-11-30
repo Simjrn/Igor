@@ -120,7 +120,22 @@
       "topic": "Difficulty 1 · Use the inessive case",
       "notes": "## Inessive case and nouns\n\n In English, we use prepositions to express how one object relates in another. For example, in 'The keys are inside the drawer', 'inside' is a preposition. However, in Votic, most prepositions are expressed by adding endings onto the end of nouns. These are called **cases** \n The case we will look at in this unit is the **inessive case**. This is formed by adding **-z** onto the end of words. For example: \n - **sauna** -> **saunaz* \n - **koto** -> *kooz* \n\n ## Vocabulary \n\n| Votic | English |\n| --- | --- |\n| sauna | sauna, bath house |\n| koto | house |\n| čülä | village | \n | lafkõ | shop | \n | čerikko | church | \n | boľnittsõ | hospital | \n | lidnõ | town | \n | jõči | river | \n | čülme | cold | \n | lämmi | warm | \n | märče | wet | \n | kuivŏ | dry | \n\n\n ## Consonant gradation \n Votic has a feature called **consonant gradation**. Basically,  what this means is that some consonants have a **weak grade** and a **strong grade**. In the nominative case(the simplest form of a word before endings are added - the form you find in a dictionary), words are in the strong grade. However, when specific endings are added, certain consonant changes happen. Instead of giving you all of these changes at once, like most courses do, let's sintead just learn the two changes which are relevant to this unit: \n - k (strong) -> g (weak) \n - t (strong) -> - (weak, disappears). ",
       "lessons": [
-        {
+      { 
+        "id": "3.0",
+        "title": "Inessive case practise",
+        "difficulty": "Easy",
+        "description": "Practise using the inessive case using the nouns from this unit",
+        "questions" : [
+            {"type":"write","prompt":"Put 'sauna' into the inessive case","answer":"saunaz","accepted":["saunaz"]},
+            {"type":"write","prompt":"Put 'koto' into the inessive case","answer":"kooz","accepted":["kooz"]},
+            {"type":"write","prompt":"Put 'čülä' into the inessive case","answer":"čüläz","accepted":["čüläz"]},
+            {"type":"write","prompt":"Put 'lafkõ' into the inessive case","answer":"lafgõz","accepted":["lafgõz"]},
+            {"type":"write","prompt":"Put 'čerikko' into the inessive case","answer":"čerikkoz","accepted":["čerikkoz"]},
+            {"type":"write","prompt":"Put 'boľnittsõ' into the inessive case","answer":"boľnittsõz","accepted":["boľnittsõz"]},
+            {"type":"write","prompt":"Put 'lidnõ' into the inessive case","answer":"lidnõz","accepted":["lidnõz"]},
+            {"type":"write","prompt":"Put 'jõči' into the inessive case","answer":"jõči","accepted":["jõčiz"]}
+        ]
+      }, {
           "id": "3.1",
           "title": "First words",
           "difficulty": "Easy",
