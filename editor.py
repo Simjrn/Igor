@@ -77,5 +77,4 @@ for unit in course["units"]:
     notes = st.text_input("Notes", value=unit["notes"])
     with st.container(border=True):
       st.markdown(notes)
-    for lesson in unit["lessons"]:
       
