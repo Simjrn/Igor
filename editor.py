@@ -1,5 +1,6 @@
 import streamlit as st
 import json
+from st_keyup import st_keyup
 
 file = st.file_uploader("Upload your .json course file", type=".json")
 if file:
@@ -77,7 +78,7 @@ for unit in course["units"]:
     unit_id = st.text_input("Unit ID", value=unit["id"])
     unit_title = st.text_input("Unit title", value=unit["title"])
     topic = st.text_input("Topic", value=unit["topic"])
-    notes = st.text_area("Notes", value=unit["notes"], live=True)
+    notes = st_keyup("Notes", value=unit["notes"], is_textarea=True)
     with st.container(border=True):
       st.markdown(notes)
       
