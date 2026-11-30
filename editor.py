@@ -62,7 +62,7 @@ elif st.button("New course"):
 }
 """
 @st.fragment()
-def edit(file)
+def edit(file):
   course = json.loads(file)
   title = st.text_input("Title", value=course["title"])
   id = st.text_input("course ID", value=course["id"])
