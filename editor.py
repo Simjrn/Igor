@@ -69,8 +69,11 @@ to_lang = st.text_input("To", value=course["to"])
 ui_lang = st.text_input("UI language", value=course["ui_language"])
 description = st.text_input("Description", value=course["description"])
 
+unit_counter = 1
+
 for unit in course["units"]:
-  with st.expander(unit["title"], key=unit["id"]):
+  with st.expander(f"Unit {unit_counter}", key=unit["id"]):
+    unit_counter = unit_counter + 1
     unit_id = st.text_input("Unit ID", value=unit["id"])
     unit_title = st.text_input("Unit title", value=unit["title"])
     topic = st.text_input("Topic", value=unit["topic"])
