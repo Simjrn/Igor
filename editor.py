@@ -2,7 +2,8 @@ import streamlit as st
 import json
 
 file = st.file_uploader("Upload your .json course file", type=".json")
-file = file.read()
+if file:
+  file = file.read()
 if st.button("New course"):
   """{
   "id": "fi-en",
