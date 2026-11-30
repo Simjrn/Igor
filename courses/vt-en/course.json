@@ -88,7 +88,7 @@
           "difficulty": "Easy",
           "description": "Listen to the Votic starter vocabulary.",
           "questions": [
-            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio":"virolain.mp3" "options":["tämä on","virolain","õlla"],"answer":"virolain"},
+            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio":"virolain.mp3", "options":["tämä on","virolain","õlla"],"answer":"virolain"},
             {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio":"venälain.mp3","options":["miä õõn","venälain","nämäd?"],"answer":"venälain"},
             {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio":"soomolain.mp3","options":["venälain","vaďďalain","soomolain"],"answer":"soomolain"},
             {"type":"listen","prompt":"Listen and choose the spoken word.","audio":"tämä on.mp3", "options":["miä õõn","tämä on","vaďďalain"],"answer":"tämä on"},
