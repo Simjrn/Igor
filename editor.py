@@ -68,3 +68,6 @@ from_lang = st.text_input("From", value=course["from"])
 to_lang = st.text_input("To", value=course["to"])
 ui_lang = st.text_input("UI language", value=course["ui_language"])
 description = st.text_input("Description", value=course["description"])
+
+for item in course["units"]:
+  st.expander(item)
