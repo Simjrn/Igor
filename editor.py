@@ -70,4 +70,4 @@ ui_lang = st.text_input("UI language", value=course["ui_language"])
 description = st.text_input("Description", value=course["description"])
 
 for item in course["units"]:
-  st.expander(item)
+  st.expander(item, key=item["id"])
