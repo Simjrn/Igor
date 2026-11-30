@@ -33,14 +33,14 @@
           "difficulty": "Easy",
           "description": "Listen to the Votic starter vocabulary.",
           "questions": [
-            {"type":"listen","prompt":"Listen and choose the spoken phrase.", "options":["üvvä päivää","üvvä omnikkoa","üvvä ohtõgoa"],"answer":"üvvä päivää"},
+            {"type":"listen","prompt":"Listen and choose the spoken phrase.", "audio":"üvvä päivää.mp3", "options":["üvvä päivää","üvvä omnikkoa","üvvä ohtõgoa"],"answer":"üvvä päivää"},
             {"type":"listen","prompt":"Listen and choose the spoken phrase.", "audio":"miä õõn.mp3", "options":["miä õõn","siä õõd","õõdko siä?"],"answer":"miä õõn"},
-            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio_text":"üvvä omnikkoa","options":["üvvä üüte","üvvä päivää","üvvä omnikkoa"],"answer":"üvvä omnikkoa"},
-            {"type":"listen","prompt":"Listen and choose the spoken word.","audio_text":"tere","audio":"tere.mp3","options":["miä õõn","tere","siä õõd"],"answer":"tere"},
-            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio_text":"üvvä üüte","options":["üvvä üüte","tere","õõdko siä?"],"answer":"üvvä üüte"},
-            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio_text":"siä õõd","options":["üvvä päivää","siä õõd","miä õõn"],"answer":"siä õõd"},
-            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio_text":"üvvä ohtõgoa","options":["üvvä ohtõgoa","tere","õõdko siä?"],"answer":"üvvä ohtõgoa"},
-            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio_text":"õõdko siä?","options":["üvvä omnikkoa","miä õõn","õõdko siä?"],"answer":"õõdko siä?"}
+            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio":"üvvä omnikkoa.mp3","options":["üvvä üüte","üvvä päivää","üvvä omnikkoa"],"answer":"üvvä omnikkoa"},
+            {"type":"listen","prompt":"Listen and choose the spoken word.","audio":"tere.mp3","audio":"tere.mp3","options":["miä õõn","tere","siä õõd"],"answer":"tere"},
+            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio":"üvvä üüte.mp3","options":["üvvä üüte","tere","õõdko siä?"],"answer":"üvvä üüte"},
+            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio":"siä õõd.mp3","options":["üvvä päivää","siä õõd","miä õõn"],"answer":"siä õõd"},
+            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio":"üvvä ohtõgoa.mp3","options":["üvvä ohtõgoa","tere","õõdko siä?"],"answer":"üvvä ohtõgoa"},
+            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio":"õõdko siä.mp3","options":["üvvä omnikkoa","miä õõn","õõdko siä?"],"answer":"õõdko siä?"}
           ]
         }, {
           "id": "writing_hello",
