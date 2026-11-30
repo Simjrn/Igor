@@ -4,3 +4,40 @@ import json
 file = st.file_uploader("Upload your .json course file", type=".json")
 file = file.read()
 if st.button("New course"):
+  """{
+  "id": "fi-en",
+  "title": "Finnish for English speakers",
+  "from": "en",
+  "to": "fi",
+  "ui_language": "en",
+  "description": "Learn Finnish step by step. Topics introduce useful words first, then build toward longer, more challenging phrases.",
+  "units": [
+    {
+      "id": "greetings",
+      "title": "Greetings & first words",
+      "topic": "Difficulty 1 · Start with short greetings and essential words.",
+      "notes": "Hola mean 'hello'",
+      "lessons": [
+        {
+          "id": "hello",
+          "title": "Say hello",
+          "difficulty": "Easy",
+          "description": "Greetings and polite words.",
+          "questions": [
+            {"type":"multiple_choice","prompt":"How do you say ‘hello’ in Spanish?","options":["hola","adiós","gracias"],"answer":"hola"},
+            {"type":"write","prompt":"Translate ‘thank you’ into Spanish.","answer":"gracias","accepted":["gracias","muchas gracias"]},
+            {"type":"listen","prompt":"Listen and choose the word you hear.","audio_text":"hola","options":["hola","perro","agua"],"answer":"hola"},
+            {"type":"match","prompt":"Match each Spanish word with its meaning.","pairs":[{"left":"hola","right":"hello"},{"left":"gracias","right":"thank you"},{"left":"adiós","right":"goodbye"}]}
+          ]
+        },
+      ]
+    }
+  }"""
+
+course = json.loads(file)
+title = st.text_input("Title", value=course["title"])
+id = st.text_input("course ID", value=course["id"])
+from_lang = st.text_input("From", value=course["from"])
+to_lang = st.text_input("To", value=course["to"])
+ui_lang = st.text_input("UI language", value=course["ui_language"])
+description = st.text_input("Description", value=course["description"])
