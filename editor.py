@@ -73,5 +73,4 @@ for unit in course["units"]:
   with st.expander(unit["title"], key=unit["id"]):
     topic = st.text_input("Topic", value=unit["topic"])
     notes = st.text_input("Notes", value=unit["notes"])
-    with st.container(border=True, key=unit["id"]):
-      st.markdown(notes)
+    st.markdown(notes)
