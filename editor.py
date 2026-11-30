@@ -22,15 +22,41 @@ file = """{
           "difficulty": "Easy",
           "description": "Greetings and polite words.",
           "questions": [
-            {"type":"multiple_choice","prompt":"How do you say ‘hello’ in Spanish?","options":["hola","adiós","gracias"],"answer":"hola"},
-            {"type":"write","prompt":"Translate ‘thank you’ into Spanish.","answer":"gracias","accepted":["gracias","muchas gracias"]},
-            {"type":"listen","prompt":"Listen and choose the word you hear.","audio_text":"hola","options":["hola","perro","agua"],"answer":"hola"},
-            {"type":"match","prompt":"Match each Spanish word with its meaning.","pairs":[{"left":"hola","right":"hello"},{"left":"gracias","right":"thank you"},{"left":"adiós","right":"goodbye"}]}
+            {
+              "type": "multiple_choice",
+              "prompt": "How do you say ‘hello’ in Spanish?",
+              "options": ["hola", "adiós", "gracias"],
+              "answer": "hola"
+            },
+            {
+              "type": "write",
+              "prompt": "Translate ‘thank you’ into Spanish.",
+              "answer": "gracias",
+              "accepted": ["gracias", "muchas gracias"]
+            },
+            {
+              "type": "listen",
+              "prompt": "Listen and choose the word you hear.",
+              "audio_text": "hola",
+              "options": ["hola", "perro", "agua"],
+              "answer": "hola"
+            },
+            {
+              "type": "match",
+              "prompt": "Match each Spanish word with its meaning.",
+              "pairs": [
+                { "left": "hola", "right": "hello" },
+                { "left": "gracias", "right": "thank you" },
+                { "left": "adiós", "right": "goodbye" }
+              ]
+            }
           ]
         }
       ]
     }
-  }"""
+  ]
+}
+"""
 
 course = json.loads(file)
 title = st.text_input("Title", value=course["title"])
