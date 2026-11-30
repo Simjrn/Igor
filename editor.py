@@ -30,7 +30,7 @@ elif st.button("New course"):
             {"type":"listen","prompt":"Listen and choose the word you hear.","audio_text":"hola","options":["hola","perro","agua"],"answer":"hola"},
             {"type":"match","prompt":"Match each Spanish word with its meaning.","pairs":[{"left":"hola","right":"hello"},{"left":"gracias","right":"thank you"},{"left":"adiós","right":"goodbye"}]}
           ]
-        },
+        }
       ]
     }
   }"""
