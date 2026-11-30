@@ -88,14 +88,14 @@
           "difficulty": "Easy",
           "description": "Listen to the Votic starter vocabulary.",
           "questions": [
-            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio_text":"virolain","audio":"virolain.mp3", "options":["tämä on","virolain","õlla"],"answer":"virolain"},
-            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio_text":"venälain","audio":"venälain.mp3","options":["miä õõn","venälain","nämäd?"],"answer":"venälain"},
-            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio_text":"soomolain","options":["venälain","vaďďalain","soomolain"],"answer":"soomolain"},
-            {"type":"listen","prompt":"Listen and choose the spoken word.","audio_text":"tere","audio":"tere.mp3","options":["miä õõn","tere","siä õõd"],"answer":"tere"},
-            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio_text":"üvvä üüte","options":["üvvä üüte","tere","õõdko siä?"],"answer":"üvvä üüte"},
-            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio_text":"siä õõd","options":["üvvä päivää","siä õõd","miä õõn"],"answer":"siä õõd"},
-            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio_text":"üvvä ohtõgoa","options":["üvvä ohtõgoa","tere","õõdko siä?"],"answer":"üvvä ohtõgoa"},
-            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio_text":"õõdko siä?","options":["üvvä omnikkoa","miä õõn","õõdko siä?"],"answer":"õõdko siä?"}
+            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio":"virolain.mp3" "options":["tämä on","virolain","õlla"],"answer":"virolain"},
+            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio":"venälain.mp3","options":["miä õõn","venälain","nämäd?"],"answer":"venälain"},
+            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio":"soomolain.mp3","options":["venälain","vaďďalain","soomolain"],"answer":"soomolain"},
+            {"type":"listen","prompt":"Listen and choose the spoken word.","audio":"tämä on.mp3", "options":["miä õõn","tämä on","vaďďalain"],"answer":"tämä on"},
+            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio":"müü õõmmõ.mp3","options":["müü õõmmõ","tüü õõttõõ","soomolain"],"answer":"müü õõmmõ"},
+            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio":"vaďďalain.mp3","options":["nämäd ŏlla","on","vaďďalain"],"answer":"vaďďalain"},
+            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio":"tüü õõttõ.mp3","options":["nämäd õlla","tüü õõttõ","tämä on"],"answer":"tüü õõttõ"},
+            {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio":"nämäd õlla.mp3","options":["nämäd õlla","virolain","venälain?"],"answer":"nämäd õlla"}
           ]
         }, {
           "id": "2.3",
@@ -103,7 +103,7 @@
           "difficulty": "Medium",
           "description": "Practise writing sentences using your first words.",
           "questions": [
-            {"type":"write","prompt":"Translate ‘I am a Votic person’ into Votic.","answer":"miä õõn vaďďalai","accepted":["miä õõn vaďďalain"]},
+            {"type":"write","prompt":"Translate ‘I am a Votic person’ into Votic.","answer":"miä õõn vaďďalain","accepted":["miä õõn vaďďalain"]},
             {"type":"write","prompt":"Translate ‘Is she a Finn?’ into Votic.","answer":"Onko tämä soomolain?","accepted":["onko tämä soomolain?"]},
             {"type":"gap","prompt":"Complete the sentence: 'They are Russians'","sentence":"nämäd ___ venälaized.","answer":"õlla"},
             {"type":"write","prompt":"Translate ‘We are Estonians, you are Votic people’ into Votic.","answer":"müü õõmmõ virolaizõd tüü õõttõ vaďďalaizõd","accepted":["müü õõmmõ virolaizõd, tüü õõttõ vaďďalaizõd"]},
