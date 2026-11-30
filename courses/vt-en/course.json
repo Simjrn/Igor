@@ -34,7 +34,7 @@
           "description": "Listen to the Votic starter vocabulary.",
           "questions": [
             {"type":"listen","prompt":"Listen and choose the spoken phrase.", "options":["üvvä päivää","üvvä omnikkoa","üvvä ohtõgoa"],"answer":"üvvä päivää"},
-            {"type":"listen","prompt":"Listen and choose the spoken phrase.","options":["miä õõn","siä õõd","õõdko siä?"],"answer":"miä õõn"},
+            {"type":"listen","prompt":"Listen and choose the spoken phrase.", "audio":"miä õõn.mp3", "options":["miä õõn","siä õõd","õõdko siä?"],"answer":"miä õõn"},
             {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio_text":"üvvä omnikkoa","options":["üvvä üüte","üvvä päivää","üvvä omnikkoa"],"answer":"üvvä omnikkoa"},
             {"type":"listen","prompt":"Listen and choose the spoken word.","audio_text":"tere","audio":"tere.mp3","options":["miä õõn","tere","siä õõd"],"answer":"tere"},
             {"type":"listen","prompt":"Listen and choose the spoken phrase.","audio_text":"üvvä üüte","options":["üvvä üüte","tere","õõdko siä?"],"answer":"üvvä üüte"},
