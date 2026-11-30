@@ -84,7 +84,7 @@ def edit(file):
         st.markdown(notes)
         lesson_counter = 1
       for lesson in unit["lessons"]:
-        with st.expander(f"Lesson {lesson_counter}", key=lesson["id"]:
+        with st.expander(f"Lesson {lesson_counter}", key=lesson["id"]):
           lesson_title = st.text_input("Lesson title", value=lesson["title"])
           lesson_id = st.text_input("Lesson ID", value=lesson["id"])
           difficulty = st.text_input("Lesson difficulty", value=lesson["difficulty"])
