@@ -69,5 +69,6 @@ to_lang = st.text_input("To", value=course["to"])
 ui_lang = st.text_input("UI language", value=course["ui_language"])
 description = st.text_input("Description", value=course["description"])
 
-for item in course["units"]:
-  st.expander(item, key=item["id"])
+for unit_item in course["units"]:
+  unit = json.loads(unit_item)
+  st.expander(unit["title"], key=unit["id"]
