@@ -1,4 +1,4 @@
-import streamlit
+import streamlit as st
 import json
 
 file = st.file_uploader("Upload your .json course file", type=".json")
