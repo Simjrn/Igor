@@ -89,5 +89,10 @@ def edit(file):
           lesson_id = st.text_input("Lesson ID", value=lesson["id"])
           difficulty = st.text_input("Lesson difficulty", value=lesson["difficulty"])
           lesson_description = st.text_input("Lesson description", value=lesson["description"])
-        
+          for question in lesson["questions"]:
+            
+          
+
+
+    
 edit(file)
