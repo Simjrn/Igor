@@ -122,9 +122,15 @@ def edit(file):
                 prompt = st.text_input("Prompt", value=question["prompt"])
                 options = st.text_input("Options", value=question["options"])
                 answer = st.text_input("Answer", value=question["answer"])
-  st.write(course)                
-          
-
+  st.write(course)
+  file = json.dumps(course)
+  st.download_button(
+    label="Export",
+    data=json,
+    file_name="course.json",
+    mime="text/json",
+    icon=":material/download:",
+)
 
     
 edit(file)
