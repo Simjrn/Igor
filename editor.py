@@ -64,6 +64,7 @@ elif st.button("New course"):
 
 @st.fragment()
 def edit(file):
+  course = json.loads(file)
   if st.button("+ Add unit", type="primary"):
     course["units"].append({
     "id": "new_unit(change this before adding another blank unit, or the editor will glitch",
@@ -72,7 +73,6 @@ def edit(file):
     "notes": "New unit notes",
     "lessons": []
     })
-  course = json.loads(file)
   title = st.text_input("Title", value=course["title"])
   course["title"] = title
   id = st.text_input("course ID", value=course["id"])
