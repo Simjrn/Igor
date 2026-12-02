@@ -88,11 +88,13 @@ def edit(file):
           lesson_id = st.text_input("Lesson ID", value=lesson["id"])
           difficulty = st.text_input("Lesson difficulty", value=lesson["difficulty"])
           lesson_description = st.text_input("Lesson description", value=lesson["description"])
+          question_counter = 1
           for question in lesson["questions"]:
-            if question["type"] == "multiple_choice":
-              prompt = st.text_input("Prompt", value=question["prompt"])
-              options = st.text_input("Options", value=question["options"])
-              answer = st.text_input("Answer", value=question["answer"])
+            with st.expander(f"Question {question_counter}"):
+              if question["type"] == "multiple_choice":
+                prompt = st.text_input("Prompt", value=question["prompt"])
+                options = st.text_input("Options", value=question["options"])
+                answer = st.text_input("Answer", value=question["answer"])
             
           
 
