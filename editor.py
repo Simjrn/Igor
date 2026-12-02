@@ -94,7 +94,7 @@ def edit(file):
         lesson_counter = 1
     if st.button("+ Add unit", type="primary"):
       course["units"].append({
-      "id": "greetings",
+      "id": "new_unit(change this before adding another blank unit, or the editor will glitch",
       "title": "Greetings & first words",
       "topic": "Difficulty 1 · Start with short greetings and essential words.",
       "notes": "Hola mean 'hello'",
