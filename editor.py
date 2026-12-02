@@ -1,6 +1,5 @@
 import streamlit as st
 import json
-from st_keyup import st_keyup
 
 file = st.file_uploader("Upload your .json course file", type=".json")
 if file:
@@ -90,6 +89,10 @@ def edit(file):
           difficulty = st.text_input("Lesson difficulty", value=lesson["difficulty"])
           lesson_description = st.text_input("Lesson description", value=lesson["description"])
           for question in lesson["questions"]:
+            if question["type"] == "multiple_choice":
+              prompt = st.text_input("Prompt", value=question["prompt"])
+              options = st.text_input("Options", value=question["options"])
+              answer = st.text_input("Answer", value=question["answer"])
             
           
 
