@@ -4,8 +4,10 @@ import json
 file = st.file_uploader("Upload your .json course file", type=".json")
 if file:
   file = file.read()
+  course = json.loads(file)
+
 elif st.button("New course"):
-  file = """{
+  course = """{
   "id": "fi-en",
   "title": "Finnish for English speakers",
   "from": "en",
@@ -64,7 +66,6 @@ elif st.button("New course"):
 
 @st.fragment()
 def edit(file):
-  course = json.loads(file)
   if st.button("+ Add unit", type="primary"):
     course["units"].append({
     "id": "new_unit(change this before adding another blank unit, or the editor will glitch",
