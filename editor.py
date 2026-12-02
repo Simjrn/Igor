@@ -74,7 +74,7 @@ def edit(file):
   ui_lang = st.text_input("UI language", value=course["ui_language"])
   course["ui_language"] = ui_lang
   description = st.text_input("Description", value=course["description"])
-  course["desscription"] = description
+  course["description"] = description
 
   unit_counter = 1
 
