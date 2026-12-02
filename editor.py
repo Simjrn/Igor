@@ -125,10 +125,8 @@ def edit(file):
   st.write(course)
   file = json.dumps(course)
   st.download_button(
-    label="Export",
-    data=json,
+    label="Export file",
     file_name="course.json",
-    mime="text/json",
     icon=":material/download:",
 )
 
