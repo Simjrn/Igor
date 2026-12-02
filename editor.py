@@ -110,14 +110,14 @@ def edit(file):
                 prompt = st.text_input("Prompt", value=question["prompt"])
                 options = st.text_input("Options", value=question["options"])
                 answer = st.text_input("Answer", value=question["answer"])
-    if st.button("+ Add unit", type="primary"):
-      course["units"].append({
-      "id": "new_unit(change this before adding another blank unit, or the editor will glitch",
-      "title": "New level",
-      "topic": "New",
-      "notes": "New unit notes",
-      "lessons": []
-      })
+  if st.button("+ Add unit", type="primary"):
+    course["units"].append({
+    "id": "new_unit(change this before adding another blank unit, or the editor will glitch",
+    "title": "New level",
+    "topic": "New",
+    "notes": "New unit notes",
+    "lessons": []
+    })
   st.write(course)                
           
 
