@@ -80,7 +80,6 @@ def edit(file):
 
   for unit in course["units"]:
     with st.expander(f"Unit {unit_counter}", key=unit["id"]):
-      unit_counter = unit_counter + 1
       unit_id = st.text_input("Unit ID", value=unit["id"])
       unit["id"] = unit_id
       unit_title = st.text_input("Unit title", value=unit["title"])
