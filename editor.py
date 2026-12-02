@@ -90,7 +90,7 @@ def edit(file):
           lesson_description = st.text_input("Lesson description", value=lesson["description"])
           question_counter = 0
           for question in lesson["questions"]:
-            qustion_counter = question_counter + 1
+            question_counter = question_counter + 1
             with st.expander(f"Question {question_counter}"):
               if question["type"] == "multiple_choice":
                 prompt = st.text_input("Prompt", value=question["prompt"])
