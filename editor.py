@@ -64,6 +64,7 @@ elif st.button("New course"):
 def edit(file):
   course = json.loads(file)
   title = st.text_input("Title", value=course["title"])
+  course = course.replace(course["title"], title)
   id = st.text_input("course ID", value=course["id"])
   from_lang = st.text_input("From", value=course["from"])
   to_lang = st.text_input("To", value=course["to"])
