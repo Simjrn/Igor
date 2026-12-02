@@ -92,8 +92,8 @@ def edit(file):
       with st.container(border=True):
         st.markdown(notes)
         lesson_counter = 1
-      if st.button("+ Add unit", type="primary"):
-        course["units"].append("""{
+    if st.button("+ Add unit", type="primary"):
+      course["units"].append("""{
       "id": "greetings",
       "title": "Greetings & first words",
       "topic": "Difficulty 1 · Start with short greetings and essential words.",
