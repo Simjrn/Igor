@@ -66,10 +66,15 @@ def edit(file):
   title = st.text_input("Title", value=course["title"])
   course["title"] = title
   id = st.text_input("course ID", value=course["id"])
+  course["id"] = id
   from_lang = st.text_input("From", value=course["from"])
+  course["from"] = from_lang
   to_lang = st.text_input("To", value=course["to"])
+  course["to"] = to_lang
   ui_lang = st.text_input("UI language", value=course["ui_language"])
+  course["ui_language"] = ui_lang
   description = st.text_input("Description", value=course["description"])
+  course["desscription"] = description
 
   unit_counter = 1
 
