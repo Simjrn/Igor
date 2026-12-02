@@ -93,13 +93,13 @@ def edit(file):
   for unit in course["units"]:
     with st.expander(f"Unit {unit_counter}", key=unit["id"]):
       unit_counter = unit_counter + 1
-      unit_id = st.text_input("Unit ID", value=unit["id"], key=f"id_{unit["id"]}")
+      unit_id = st.text_input("Unit ID", value=unit["id"], key=f"id_{unit['id']}")
       unit["id"] = unit_id
-      unit_title = st.text_input("Unit title", value=unit["title"], key=f"title_{unit["id"]}")
+      unit_title = st.text_input("Unit title", value=unit["title"], key=f"title_{unit['id']}")
       unit["title"] = unit_title
-      topic = st.text_input("Topic", value=unit["topic"]), key=f"topic_{unit["id"]}"
+      topic = st.text_input("Topic", value=unit["topic"]), key=f"topic_{unit['id']}")
       unit["topic"] = topic
-      notes = st.text_area("Notes", value=unit["notes"], key=f"notes_{unit["id"]}")
+      notes = st.text_area("Notes", value=unit["notes"], key=f"notes_{unit['id']}")
       unit["notes"] = notes
       with st.container(border=True):
         st.markdown(notes)
