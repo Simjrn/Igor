@@ -96,7 +96,7 @@ def edit(file):
                 prompt = st.text_input("Prompt", value=question["prompt"])
                 options = st.text_input("Options", value=question["options"])
                 answer = st.text_input("Answer", value=question["answer"])
-            
+  st.write(course)                
           
 
 
