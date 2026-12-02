@@ -97,7 +97,7 @@ def edit(file):
       unit["id"] = unit_id
       unit_title = st.text_input("Unit title", value=unit["title"], key=f"title_{unit['id']}")
       unit["title"] = unit_title
-      topic = st.text_input("Topic", value=unit["topic"]), key=f"topic_{unit['id']}")
+      topic = st.text_input("Topic", value=unit["topic"], key=f"topic_{unit['id']}")
       unit["topic"] = topic
       notes = st.text_area("Notes", value=unit["notes"], key=f"notes_{unit['id']}")
       unit["notes"] = notes
