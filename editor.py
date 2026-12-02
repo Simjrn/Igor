@@ -92,14 +92,6 @@ def edit(file):
       with st.container(border=True):
         st.markdown(notes)
         lesson_counter = 1
-    if st.button("+ Add unit", type="primary"):
-      course["units"].append({
-      "id": "new_unit(change this before adding another blank unit, or the editor will glitch",
-      "title": "Greetings & first words",
-      "topic": "Difficulty 1 · Start with short greetings and essential words.",
-      "notes": "Hola mean 'hello'",
-      "lessons": []
-      })
       for lesson in unit["lessons"]:
         with st.expander(f"Lesson {lesson_counter}", key=lesson["id"]):
           lesson_title = st.text_input("Lesson title", value=lesson["title"])
@@ -118,6 +110,14 @@ def edit(file):
                 prompt = st.text_input("Prompt", value=question["prompt"])
                 options = st.text_input("Options", value=question["options"])
                 answer = st.text_input("Answer", value=question["answer"])
+    if st.button("+ Add unit", type="primary"):
+      course["units"].append({
+      "id": "new_unit(change this before adding another blank unit, or the editor will glitch",
+      "title": "Greetings & first words",
+      "topic": "Difficulty 1 · Start with short greetings and essential words.",
+      "notes": "Hola mean 'hello'",
+      "lessons": []
+      })
   st.write(course)                
           
 
