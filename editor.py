@@ -106,13 +106,13 @@ def edit(file):
         lesson_counter = 1
       for lesson in unit["lessons"]:
         with st.expander(f"Lesson {lesson_counter}", key=lesson["id"]):
-          lesson_title = st.text_input("Lesson title", value=lesson["title"])
+          lesson_title = st.text_input("Lesson title", value=lesson["title"], key=f"lesson_title_{lesson["id"]}")
           lesson["title"] = lesson_title
-          lesson_id = st.text_input("Lesson ID", value=lesson["id"])
+          lesson_id = st.text_input("Lesson ID", value=lesson["id"], key=f"lesson_id_{lesson["id"]}"))
           lesson["id"] = lesson_id
-          difficulty = st.text_input("Lesson difficulty", value=lesson["difficulty"])
+          difficulty = st.text_input("Lesson difficulty", value=lesson["difficulty"], key=f"lesson_diffficulty_{lesson["id"]}"))
           lesson["difficulty"] = difficulty
-          lesson_description = st.text_input("Lesson description", value=lesson["description"])
+          lesson_description = st.text_input("Lesson description", value=lesson["description"], key=f"lesson_description_{lesson["id"]}"))
           lesson["description"] = lesson_description
           question_counter = 0
           for question in lesson["questions"]:
