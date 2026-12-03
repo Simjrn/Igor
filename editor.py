@@ -1,5 +1,6 @@
 import streamlit as st
 import json
+import uuid
 
 file = st.file_uploader("Upload your .json course file", type=".json")
 if file:
@@ -69,7 +70,7 @@ course = json.loads(file)
 def edit(file):
   if st.button("+ Add unit", type="primary"):
     course["units"].append({
-    "id": "new_unit(change this before adding another blank unit, or the editor will glitch",
+    "id": f"unit_{uuid.uuid4().hex[:8]}",
     "title": "New level",
     "topic": "New",
     "notes": "New unit notes",
