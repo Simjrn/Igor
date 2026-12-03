@@ -92,6 +92,7 @@ def edit(file):
   unit_counter = 1
 
   for unit in course["units"]:
+    with st.expander(f"Unit {unit_counter}", key=unit["id"]):
       unit_counter = unit_counter + 1
       unit_id = st.text_input("Unit ID", value=unit["id"], key=f"id_{unit['id']}")
       unit["id"] = unit_id
@@ -104,7 +105,6 @@ def edit(file):
       with st.container(border=True):
         st.markdown(notes)
         lesson_counter = 1
-      with st.expander(f"Unit {unit_counter}", key=unit["id"]):
       if st.button("+ Add lesson", type="primary", key="add_lesson"):
         unit["lessons"].append({
         "id": f"lesson_{uuid.uuid4().hex[:8]}",
