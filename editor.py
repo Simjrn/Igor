@@ -95,7 +95,7 @@ def edit(file):
     with st.expander(f"Unit {unit_counter}", key=unit["id"]):
       if st.button("+ Add lesson", type="primary", key="add_lesson"):
         unit["lessons"].append({
-        "id": f"unit_{uuid.uuid4().hex[:8]}",
+        "id": f"lesson_{uuid.uuid4().hex[:8]}",
         "title": "New lesson",
         "difficulty": "New lesson difficulty",
         "description": "New lesson description",
@@ -131,6 +131,7 @@ def edit(file):
                 prompt = st.text_input("Prompt", value=question["prompt"])
                 options = st.text_input("Options", value=question["options"])
                 answer = st.text_input("Answer", value=question["answer"])
+        lesson_counter = lesson_counter + 1
   st.write(course)
   file = json.dumps(course)
   st.download_button(
