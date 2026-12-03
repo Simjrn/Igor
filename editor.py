@@ -128,18 +128,18 @@ def edit(file):
             question_counter = question_counter + 1
             with st.expander(f"Question {question_counter}"):
               if question["type"] == "multiple_choice":
-                prompt = st.text_input("Prompt", value=question["prompt"])
-                options = st.text_input("Options", value=question["options"])
-                answer = st.text_input("Answer", value=question["answer"])
+                prompt = st.text_input("Prompt", value=question["prompt"], key=uuid.uuid4().hex[:8])
+                options = st.text_input("Options", value=question["options"], key=uuid.uuid4().hex[:8])
+                answer = st.text_input("Answer", value=question["answer"], key=uuid.uuid4().hex[:8])
               elif question["type"] == "write":
-                prompt = st.text_input("Prompt", value=question["prompt"])
-                answer = st.text_input("Best answer", value=question["answer"])
-                accepted = st.text_input("Other accepted answers", value=question["accepted"])
+                prompt = st.text_input("Prompt", value=question["prompt"], key=uuid.uuid4().hex[:8])
+                answer = st.text_input("Best answer", value=question["answer"], key=uuid.uuid4().hex[:8])
+                accepted = st.text_input("Other accepted answers", value=question["accepted"], key=uuid.uuid4().hex[:8])
               elif question["type"] == "listen":
-                prompt = st.text_input("Prompt", value=question["prompt"])
-                audio = st.text_input("Audio", value=question["audio"])
-                options = st.text_input("Options", value=question["options"])
-                answer = st.text_input("Answer", value=question["answer"])
+                prompt = st.text_input("Prompt", value=question["prompt"], key=uuid.uuid4().hex[:8])
+                audio = st.text_input("Audio", value=question["audio"], key=uuid.uuid4().hex[:8])
+                options = st.text_input("Options", value=question["options"], key=uuid.uuid4().hex[:8])
+                answer = st.text_input("Answer", value=question["answer"], key=uuid.uuid4().hex[:8])
         lesson_counter = lesson_counter + 1
   st.write(course)
   file = json.dumps(course)
