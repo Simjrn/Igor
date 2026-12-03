@@ -127,6 +127,7 @@ def edit(file):
           for question in lesson["questions"]:
             question_counter = question_counter + 1
             with st.expander(f"Question {question_counter}"):
+              st.header(question["type"])
               if question["type"] == "multiple_choice":
                 prompt = st.text_input("Prompt", value=question["prompt"], key=uuid.uuid4().hex[:8])
                 options = st.text_input("Options", value=question["options"], key=uuid.uuid4().hex[:8])
