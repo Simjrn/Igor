@@ -34,6 +34,12 @@ elif st.button("New course"):
               "answer": "hola"
             },
             {
+              "type":"word_bank",
+              "prompt":"Build the phrase for ‘good morning’. Use the word tiles in order.",
+              "words":["üvvä","õõn","tere","omnikkoa"],
+              "answer":"üvvä omnikkoa"
+            },
+            {
               "type": "write",
               "prompt": "Translate ‘thank you’ into Spanish.",
               "answer": "gracias",
@@ -130,17 +136,34 @@ def edit(file):
               st.header(question["type"])
               if question["type"] == "multiple_choice":
                 prompt = st.text_input("Prompt", value=question["prompt"], key=uuid.uuid4().hex[:8])
+                question["prompt"] = prompt
                 options = st.text_input("Options", value=question["options"], key=uuid.uuid4().hex[:8])
+                question["options"] = options
                 answer = st.text_input("Answer", value=question["answer"], key=uuid.uuid4().hex[:8])
+                question["answer"] = answer
               elif question["type"] == "write":
                 prompt = st.text_input("Prompt", value=question["prompt"], key=uuid.uuid4().hex[:8])
+                question["prompt"] = prompt
                 answer = st.text_input("Best answer", value=question["answer"], key=uuid.uuid4().hex[:8])
+                question["answer"] = answer
                 accepted = st.text_input("Other accepted answers", value=question["accepted"], key=uuid.uuid4().hex[:8])
+                question["accepted"] = accepted
               elif question["type"] == "listen":
                 prompt = st.text_input("Prompt", value=question["prompt"], key=uuid.uuid4().hex[:8])
+                question["prompt"] = prompt
                 audio = st.text_input("Audio", value=question["audio"], key=uuid.uuid4().hex[:8])
+                question["audio"] = audio
                 options = st.text_input("Options", value=question["options"], key=uuid.uuid4().hex[:8])
+                question["options"] = options
                 answer = st.text_input("Answer", value=question["answer"], key=uuid.uuid4().hex[:8])
+                question["answer"] = answer
+              elif question["type"] == "word_bank":
+                prompt = st.text_input("Prompt", value=question["prompt"], key=uuid.uuid4().hex[:8])
+                question["prompt"] = prompt
+                words = st.text_input("Options", value=question["words"], key=uuid.uuid4().hex[:8])
+                question["words"] = words
+                answer = st.text_input("Answer", value=question["answer"], key=uuid.uuid4().hex[:8])
+                question["answer"] = answer
         lesson_counter = lesson_counter + 1
   st.write(course)
   file = json.dumps(course)
