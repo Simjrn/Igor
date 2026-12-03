@@ -107,11 +107,11 @@ def edit(file):
         lesson_counter = 1
       for lesson in unit["lessons"]:
         if st.button("+ Add lesson", type="primary", key="add_lesson"):
-          course["units"].append({
+          unit["lessons"].append({
           "id": f"unit_{uuid.uuid4().hex[:8]}",
           "title": "New lesson",
-          "topic": "New lesson topic",
-          "notes": "New lesson notes",
+          "difficulty": "New lesson difficulty",
+          "description": "New lesson description",
           "lessons": []
           })
         with st.expander(f"Lesson {lesson_counter}", key=lesson["id"]):
