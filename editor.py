@@ -106,6 +106,14 @@ def edit(file):
         st.markdown(notes)
         lesson_counter = 1
       for lesson in unit["lessons"]:
+        if st.button("+ Add unit", type="primary"):
+          course["units"].append({
+          "id": f"unit_{uuid.uuid4().hex[:8]}",
+          "title": "New level",
+          "topic": "New",
+          "notes": "New unit notes",
+          "lessons": []
+          })
         with st.expander(f"Lesson {lesson_counter}", key=lesson["id"]):
           lesson_title = st.text_input("Lesson title", value=lesson["title"], key=f"lesson_title_{lesson["id"]}")
           lesson["title"] = lesson_title
