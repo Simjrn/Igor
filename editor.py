@@ -42,7 +42,7 @@ elif st.button("New course"):
             {
               "type": "listen",
               "prompt": "Listen and choose the word you hear.",
-              "audio_text": "hola",
+              "audio": "hola.mp3",
               "options": ["hola", "perro", "agua"],
               "answer": "hola"
             },
@@ -129,6 +129,15 @@ def edit(file):
             with st.expander(f"Question {question_counter}"):
               if question["type"] == "multiple_choice":
                 prompt = st.text_input("Prompt", value=question["prompt"])
+                options = st.text_input("Options", value=question["options"])
+                answer = st.text_input("Answer", value=question["answer"])
+              elif question["type"] == "write":
+                prompt = st.text_input("Prompt", value=question["prompt"])
+                answer = st.text_input("Best answer", value=question["answer"])
+                accepted = st.text_input("Other accepted answers", value=question["accepted"])
+              elif question["type"] == "listen":
+                prompt = st.text_input("Prompt", value=question["prompt"])
+                audio = st.text_input("Audio", value=question["audio"])
                 options = st.text_input("Options", value=question["options"])
                 answer = st.text_input("Answer", value=question["answer"])
         lesson_counter = lesson_counter + 1
