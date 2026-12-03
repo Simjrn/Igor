@@ -99,7 +99,7 @@ def edit(file):
         "title": "New lesson",
         "difficulty": "New lesson difficulty",
         "description": "New lesson description",
-        "lessons": []
+        "questions": []
           })
       unit_counter = unit_counter + 1
       unit_id = st.text_input("Unit ID", value=unit["id"], key=f"id_{unit['id']}")
