@@ -111,7 +111,7 @@ def edit(file):
       with st.container(border=True):
         st.markdown(notes)
         lesson_counter = 1
-      if st.button("+ Add lesson", type="primary", key="add_lesson"):
+      if st.button("+ Add lesson", type="primary", key=uuid.uuid4().hex[:8]):
         unit["lessons"].append({
         "id": f"lesson_{uuid.uuid4().hex[:8]}",
         "title": "New lesson",
