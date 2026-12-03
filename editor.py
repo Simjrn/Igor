@@ -68,11 +68,11 @@ course = json.loads(file)
 
 @st.fragment()
 def edit(file):
-  if st.button("+ Add unit", type="primary"):
+  if st.button("+ Add unit", type="primary", key="Add_unit"):
     course["units"].append({
     "id": f"unit_{uuid.uuid4().hex[:8]}",
-    "title": "New level",
-    "topic": "New",
+    "title": "New unit",
+    "topic": "New unit topic",
     "notes": "New unit notes",
     "lessons": []
     })
@@ -106,12 +106,12 @@ def edit(file):
         st.markdown(notes)
         lesson_counter = 1
       for lesson in unit["lessons"]:
-        if st.button("+ Add unit", type="primary"):
+        if st.button("+ Add lesson", type="primary", key="add_lesson"):
           course["units"].append({
           "id": f"unit_{uuid.uuid4().hex[:8]}",
-          "title": "New level",
-          "topic": "New",
-          "notes": "New unit notes",
+          "title": "New lesson",
+          "topic": "New lesson topic",
+          "notes": "New lesson notes",
           "lessons": []
           })
         with st.expander(f"Lesson {lesson_counter}", key=lesson["id"]):
