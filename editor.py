@@ -3,8 +3,6 @@ import json
 import uuid
 import ast
 
-if "course" in st.session_state:
-  course = st.session_state["course"]
 
 file = st.file_uploader("Upload your .json course file", type=".json")
 if file:
@@ -117,16 +115,7 @@ def edit(file):
       with st.container(border=True):
         st.markdown(notes)
         lesson_counter = 1
-      if st.button("+ Add lesson", type="primary", key=uuid.uuid4().hex[:8]):
-        unit["lessons"].append({
-        "id": f"lesson_{uuid.uuid4().hex[:8]}",
-        "title": "New lesson",
-        "difficulty": "New lesson difficulty",
-        "description": "New lesson description",
-        "questions": []
-          })
-      st.session_state["course"] = course
-      st.rerun()
+      
       for lesson in unit["lessons"]:
         with st.expander(f"Lesson {lesson_counter}", key=lesson["id"]):
           lesson_title = st.text_input("Lesson title", value=lesson["title"], key=f"lesson_title_{lesson["id"]}")
@@ -179,7 +168,16 @@ def edit(file):
                   question["words"] = ast.literal_eval(words)
                   answer = st.text_input("Answer", value=question["answer"], key=uuid.uuid4().hex[:8])
                   question["answer"] = answer
+                add_container = st.container()
             edit_questions(question)
+  if add_container.button("+ Add lesson", type="primary", key=uuid.uuid4().hex[:8]):
+    unit["lessons"].append({
+    "id": f"lesson_{uuid.uuid4().hex[:8]}",
+    "title": "New lesson",
+    "difficulty": "New lesson difficulty",
+    "description": "New lesson description",
+    "questions": []
+          })
   st.write(course)
   file = json.dumps(course)
   st.download_button(
