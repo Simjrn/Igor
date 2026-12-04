@@ -134,7 +134,7 @@ def edit(file):
           for question in lesson:
             question_counter = question_counter + 1
             @st.fragment()
-            def edit_questions(question):
+            def edit_questions(question : dict):
               with st.expander(f"Question {question_counter}"):
                 st.header(question["type"])
                 if question["type"] == "multiple_choice":
