@@ -7,6 +7,9 @@ file = st.file_uploader("Upload your .json course file", type=".json")
 if file:
   file = file.read()
 
+if "course" in st.session_state:
+  course = st.session_state["course"]
+
 elif st.button("New course"):
   file = """{
   "id": "fi-en",
@@ -120,6 +123,8 @@ def edit(file):
         "description": "New lesson description",
         "questions": []
           })
+      st.session_state["course"] = course
+      st.rerun()
       for lesson in unit["lessons"]:
         with st.expander(f"Lesson {lesson_counter}", key=lesson["id"]):
           lesson_title = st.text_input("Lesson title", value=lesson["title"], key=f"lesson_title_{lesson["id"]}")
