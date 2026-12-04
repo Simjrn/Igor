@@ -131,8 +131,8 @@ def edit(file):
           lesson_description = st.text_input("Lesson description", value=lesson["description"], key=f"lesson_description_{lesson["id"]}")
           lesson["description"] = lesson_description
           question_counter = 0
-          for question in lesson["questions"]:
-            question_counter = question_counter + 1
+          @st.fragment()
+          edit_questions(lesson)
             with st.expander(f"Question {question_counter}"):
               st.header(question["type"])
               if question["type"] == "multiple_choice":
@@ -169,6 +169,9 @@ def edit(file):
                 question["words"] = ast.literal_eval(words)
                 answer = st.text_input("Answer", value=question["answer"], key=uuid.uuid4().hex[:8])
                 question["answer"] = answer
+        for question in lesson:
+          question_counter = question_counter + 1
+          edit_questions(question)
         lesson_counter = lesson_counter + 1
   st.write(course)
   file = json.dumps(course)
