@@ -131,48 +131,47 @@ def edit(file):
           lesson_description = st.text_input("Lesson description", value=lesson["description"], key=f"lesson_description_{lesson["id"]}")
           lesson["description"] = lesson_description
           question_counter = 0
-          @st.fragment()
-          edit_questions(lesson)
-            with st.expander(f"Question {question_counter}"):
-              st.header(question["type"])
-              if question["type"] == "multiple_choice":
+          for question in lesson:
+            question_counter = question_counter + 1
+            @st.fragment()
+            edit_questions(question)
+              with st.expander(f"Question {question_counter}"):
+                st.header(question["type"])
+                if question["type"] == "multiple_choice":
                 
-                prompt = st.text_input("Prompt", value=question["prompt"], key=uuid.uuid4().hex[:8])
-                question["prompt"] = prompt
-                options = st.text_input("Options", value=question["options"], key=uuid.uuid4().hex[:8])
-                question["options"] = ast.literal_eval(options)
-                answer = st.text_input("Answer", value=question["answer"], key=uuid.uuid4().hex[:8])
-                question["answer"] = answer
-              elif question["type"] == "write":
+                  prompt = st.text_input("Prompt", value=question["prompt"], key=uuid.uuid4().hex[:8])
+                  question["prompt"] = prompt
+                  options = st.text_input("Options", value=question["options"], key=uuid.uuid4().hex[:8])
+                  question["options"] = ast.literal_eval(options)
+                  answer = st.text_input("Answer", value=question["answer"], key=uuid.uuid4().hex[:8])
+                  question["answer"] = answer
+                elif question["type"] == "write":
                 
-                prompt = st.text_input("Prompt", value=question["prompt"], key=uuid.uuid4().hex[:8])
-                question["prompt"] = prompt
-                answer = st.text_input("Best answer", value=question["answer"], key=uuid.uuid4().hex[:8])
-                question["answer"] = answer
-                accepted = st.text_input("Other accepted answers", value=question["accepted"], key=uuid.uuid4().hex[:8])
-                question["accepted"] = accepted
-              elif question["type"] == "listen":
+                  prompt = st.text_input("Prompt", value=question["prompt"], key=uuid.uuid4().hex[:8])
+                  question["prompt"] = prompt
+                  answer = st.text_input("Best answer", value=question["answer"], key=uuid.uuid4().hex[:8])
+                  question["answer"] = answer
+                  accepted = st.text_input("Other accepted answers", value=question["accepted"], key=uuid.uuid4().hex[:8])
+                  question["accepted"] = accepted
+                elif question["type"] == "listen":
                 
-                prompt = st.text_input("Prompt", value=question["prompt"], key=uuid.uuid4().hex[:8])
-                question["prompt"] = prompt
-                audio = st.text_input("Audio", value=question["audio"], key=uuid.uuid4().hex[:8])
-                question["audio"] = audio
-                options = st.text_input("Options", value=question["options"], key=uuid.uuid4().hex[:8])
-                question["options"] = ast.literal_eval(options)
-                answer = st.text_input("Answer", value=question["answer"], key=uuid.uuid4().hex[:8])
-                question["answer"] = answer
-              elif question["type"] == "word_bank":
+                  prompt = st.text_input("Prompt", value=question["prompt"], key=uuid.uuid4().hex[:8])
+                  question["prompt"] = prompt
+                  audio = st.text_input("Audio", value=question["audio"], key=uuid.uuid4().hex[:8])
+                  question["audio"] = audio
+                  options = st.text_input("Options", value=question["options"], key=uuid.uuid4().hex[:8])
+                  question["options"] = ast.literal_eval(options)
+                  answer = st.text_input("Answer", value=question["answer"], key=uuid.uuid4().hex[:8])
+                  question["answer"] = answer
+                elif question["type"] == "word_bank":
                 
-                prompt = st.text_input("Prompt", value=question["prompt"], key=uuid.uuid4().hex[:8])
-                question["prompt"] = prompt
-                words = st.text_input("Options", value=question["words"], key=uuid.uuid4().hex[:8])
-                question["words"] = ast.literal_eval(words)
-                answer = st.text_input("Answer", value=question["answer"], key=uuid.uuid4().hex[:8])
-                question["answer"] = answer
-        for question in lesson:
-          question_counter = question_counter + 1
-          edit_questions(question)
-        lesson_counter = lesson_counter + 1
+                  prompt = st.text_input("Prompt", value=question["prompt"], key=uuid.uuid4().hex[:8])
+                  question["prompt"] = prompt
+                  words = st.text_input("Options", value=question["words"], key=uuid.uuid4().hex[:8])
+                  question["words"] = ast.literal_eval(words)
+                  answer = st.text_input("Answer", value=question["answer"], key=uuid.uuid4().hex[:8])
+                  question["answer"] = answer
+            edit_questions(question)
   st.write(course)
   file = json.dumps(course)
   st.download_button(
