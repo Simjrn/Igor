@@ -131,7 +131,7 @@ def edit(file):
           lesson_description = st.text_input("Lesson description", value=lesson["description"], key=f"lesson_description_{lesson["id"]}")
           lesson["description"] = lesson_description
           question_counter = 0
-          for question in lesson:
+          for question in lesson["questions"]:
             question_counter = question_counter + 1
             @st.fragment()
             def edit_questions(question : dict):
