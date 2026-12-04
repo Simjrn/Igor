@@ -169,7 +169,7 @@ def edit(file):
                   answer = st.text_input("Answer", value=question["answer"], key=uuid.uuid4().hex[:8])
                   question["answer"] = answer
             edit_questions(question)
-  if add_container.button("+ Add lesson", type="primary", key=uuid.uuid4().hex[:8]):
+  if st.button("+ Add lesson", type="primary", key=uuid.uuid4().hex[:8]):
     unit["lessons"].append({
     "id": f"lesson_{uuid.uuid4().hex[:8]}",
     "title": "New lesson",
