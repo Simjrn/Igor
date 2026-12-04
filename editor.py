@@ -168,7 +168,6 @@ def edit(file):
                   question["words"] = ast.literal_eval(words)
                   answer = st.text_input("Answer", value=question["answer"], key=uuid.uuid4().hex[:8])
                   question["answer"] = answer
-                add_container = st.container()
             edit_questions(question)
   if add_container.button("+ Add lesson", type="primary", key=uuid.uuid4().hex[:8]):
     unit["lessons"].append({
