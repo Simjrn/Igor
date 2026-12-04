@@ -153,7 +153,7 @@ def edit(file):
                   answer = st.text_input("Best answer", value=question["answer"], key=uuid.uuid4().hex[:8])
                   question["answer"] = answer
                   accepted = st.text_input("Other accepted answers", value=question["accepted"], key=uuid.uuid4().hex[:8])
-                  question["accepted"] = accepted
+                  question["accepted"] = ast.literal_eval(accepted)
                 elif question["type"] == "listen":
                 
                   prompt = st.text_input("Prompt", value=question["prompt"], key=uuid.uuid4().hex[:8])
