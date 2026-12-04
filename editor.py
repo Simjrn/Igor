@@ -3,12 +3,13 @@ import json
 import uuid
 import ast
 
+if "course" in st.session_state:
+  course = st.session_state["course"]
+
 file = st.file_uploader("Upload your .json course file", type=".json")
 if file:
   file = file.read()
 
-if "course" in st.session_state:
-  course = st.session_state["course"]
 
 elif st.button("New course"):
   file = """{
@@ -73,7 +74,8 @@ elif st.button("New course"):
 }
 """
 
-course = json.loads(file)
+if file:
+  course = json.loads(file)
 
 
 @st.fragment()
