@@ -19,6 +19,8 @@ QUESTION_TYPES = (
     "match",
     "audio_match",
 )
+PROTECTED_FIELDS = {"id", "title", "from", "to", "ui_language", "description", "units", "lessons", "questions"}
+STRUCTURAL_LISTS = {"units", "lessons", "questions"}
 
 
 def new_id() -> str:
@@ -83,8 +85,12 @@ def default_list_item(items: list[Any]) -> Any:
     return ""
 
 
+def protected_field(key: Any) -> bool:
+    return str(key).casefold() in PROTECTED_FIELDS
+
+
 def render_value(parent: Any, key: Any, path: tuple[Any, ...], label: str) -> None:
-    """Render and update any editable JSON value; IDs are deliberately immutable."""
+    """Render and update editable JSON values; required fields and IDs cannot be removed."""
     if str(key).casefold() == "id":
         return
     value = parent[key]
@@ -95,6 +101,9 @@ def render_value(parent: Any, key: Any, path: tuple[Any, ...], label: str) -> No
                 if str(child_key).casefold() == "id":
                     continue
                 child_path = path + (child_key,)
+                if protected_field(child_key):
+                    render_value(value, child_key, child_path, str(child_key))
+                    continue
                 left, right = st.columns([8, 1])
                 with left:
                     render_value(value, child_key, child_path, str(child_key))
@@ -122,20 +131,30 @@ def render_value(parent: Any, key: Any, path: tuple[Any, ...], label: str) -> No
         return
 
     if isinstance(value, list):
-        with st.expander(f"{label} ({len(value)} items)", expanded=False):
-            for index in range(len(value)):
-                item_path = path + (index,)
-                item_col, remove_col = st.columns([8, 1])
-                with item_col:
-                    render_list_item(value, index, item_path)
-                with remove_col:
-                    st.write("")
-                    if st.button("✕", key=stable_key(item_path, "remove"), help="Remove item"):
-                        del value[index]
-                        st.rerun()
+        if str(key).casefold() in STRUCTURAL_LISTS:
+            # Keep required course structure visible without the generic expander or
+            # per-item delete controls. Units, lessons, and questions have dedicated editors.
+            st.markdown(f"**{label} ({len(value)})**")
+            for index, item in enumerate(value):
+                render_list_item(value, index, path + (index,))
             if st.button("+ Add item", key=stable_key(path, "add_item")):
                 value.append(default_list_item(value))
                 st.rerun()
+        else:
+            with st.expander(f"{label} ({len(value)} items)", expanded=False):
+                for index in range(len(value)):
+                    item_path = path + (index,)
+                    item_col, remove_col = st.columns([8, 1])
+                    with item_col:
+                        render_list_item(value, index, item_path)
+                    with remove_col:
+                        st.write("")
+                        if st.button("✕", key=stable_key(item_path, "remove"), help="Remove item"):
+                            del value[index]
+                            st.rerun()
+                if st.button("+ Add item", key=stable_key(path, "add_item")):
+                    value.append(default_list_item(value))
+                    st.rerun()
         return
 
     parent[key] = render_scalar(value, label, path)
@@ -150,6 +169,9 @@ def render_list_item(items: list[Any], index: int, path: tuple[Any, ...]) -> Non
                 if str(child_key).casefold() == "id":
                     continue
                 child_path = path + (child_key,)
+                if protected_field(child_key):
+                    render_value(value, child_key, child_path, str(child_key))
+                    continue
                 left, right = st.columns([8, 1])
                 with left:
                     render_value(value, child_key, child_path, str(child_key))
@@ -218,6 +240,8 @@ def add_unit(course: dict[str, Any]) -> None:
 def render_course(course: dict[str, Any]) -> None:
     st.subheader("Course details")
     for key in list(course):
+        if str(key).casefold() == "units":
+            continue
         render_value(course, key, ("course", key), str(key))
 
     if not isinstance(course.get("units"), list):
