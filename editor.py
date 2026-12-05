@@ -25,6 +25,12 @@ def new_id() -> str:
     """Return a full UUID for generated course and content IDs."""
     return str(uuid.uuid4())
 
+def render_value(parent: Any, key: Any, path: tuple[Any, ...], label: str) -> None:
+    """Render and update any editable JSON value; IDs are deliberately immutable."""
+    if str(key).casefold() == "id":
+        return
+    value = parent[key]
+
 
 def new_course() -> dict[str, Any]:
     return {
