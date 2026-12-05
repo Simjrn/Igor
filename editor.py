@@ -135,7 +135,7 @@ def render_value(parent: Any, key: Any, path: tuple[Any, ...], label: str, *, is
                 st.rerun()
         return
 
-    value[key] = render_scalar(value, label, path)
+    parent[key] = render_scalar(value, label, path)
 
 
 def render_list_item(items: list[Any], index: int, path: tuple[Any, ...]) -> None:
@@ -219,7 +219,6 @@ def render_course(course: dict[str, Any]) -> None:
         if not isinstance(unit, dict):
             st.warning(f"Unit {unit_index + 1} is not an object. Edit it under Course details to make it editable as a unit.")
             continue
-        unit_id = unit.get("id", f"unit-{unit_index + 1}")
         with st.expander(f"Unit {unit_index + 1}: {unit.get('title', 'Untitled unit')}", expanded=False):
             for field in list(unit):
                 if field == "lessons":
