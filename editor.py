@@ -21,55 +21,9 @@ QUESTION_TYPES = (
 )
 
 
-def render_value(parent: Any, key: Any, path: tuple[Any, ...], label: str) -> None:
-    """Render and update any editable JSON value; IDs are deliberately immutable."""
-    if str(key).casefold() == "id":
-        return
-    value = parent[key]
-
-    if isinstance(value, dict):
-        with st.expander(label, expanded=False):
-            for child_key in list(value):
-                if str(child_key).casefold() == "id":
-                    continue
-                child_path = path + (child_key,)
-                left, right = st.columns([8, 1])
-                with left:
-                    render_value(value, child_key, child_path, str(child_key))
-                with right:
-                    st.write("")
-                    if st.button("✕", key=stable_key(child_path, "remove"), help=f"Remove {child_key}"):
-                        del value[child_key]
-                        st.rerun()
-
-            add_col, button_col = st.columns([4, 1])
-            with add_col:
-                new_key = st.text_input("New field name", key=stable_key(path, "new_field_name"), label_visibility="collapsed", placeholder="New field name")
-            with button_col:
-                if st.button("+ Field", key=stable_key(path, "add_field")):
-                    clean_key = new_key.strip()
-                    if not clean_key:
-                        st.warning("Enter a field name first.")
-                    elif clean_key.casefold() == "id":
-                        st.warning("ID fields are generated automatically and cannot be edited.")
-                    elif clean_key in value:
-                        st.warning("That field already exists.")
-                    else:
-                        value[clean_key] = ""
-                        st.rerun()
-        return
-
-    parent[key] = render_scalar(value, label, path)
-
 def new_id() -> str:
     """Return a full UUID for generated course and content IDs."""
     return str(uuid.uuid4())
-
-def render_value(parent: Any, key: Any, path: tuple[Any, ...], label: str) -> None:
-    """Render and update any editable JSON value; IDs are deliberately immutable."""
-    if str(key).casefold() == "id":
-        return
-    value = parent[key]
 
 
 def new_course() -> dict[str, Any]:
@@ -129,6 +83,59 @@ def default_list_item(items: list[Any]) -> Any:
     return ""
 
 
+def render_value(parent: Any, key: Any, path: tuple[Any, ...], label: str, *, is_course_root: bool = False) -> None:
+    """Render and update any JSON value without restricting course-specific fields."""
+    value = parent[key]
+    if is_course_root and key == "id":
+        st.text_input("Course ID (generated automatically)", value=str(value), disabled=True, key=stable_key(path, "course_id"))
+        return
+
+    if isinstance(value, dict):
+        with st.expander(label, expanded=False):
+            for child_key in list(value):
+                child_path = path + (child_key,)
+                left, right = st.columns([8, 1])
+                with left:
+                    render_value(value, child_key, child_path, str(child_key))
+                with right:
+                    st.write("")
+                    if st.button("✕", key=stable_key(child_path, "remove"), help=f"Remove {child_key}"):
+                        del value[child_key]
+                        st.rerun()
+
+            add_col, button_col = st.columns([4, 1])
+            with add_col:
+                new_key = st.text_input("New field name", key=stable_key(path, "new_field_name"), label_visibility="collapsed", placeholder="New field name")
+            with button_col:
+                if st.button("+ Field", key=stable_key(path, "add_field")):
+                    clean_key = new_key.strip()
+                    if not clean_key:
+                        st.warning("Enter a field name first.")
+                    elif clean_key in value:
+                        st.warning("That field already exists.")
+                    else:
+                        value[clean_key] = ""
+                        st.rerun()
+        return
+
+    if isinstance(value, list):
+        with st.expander(f"{label} ({len(value)} items)", expanded=False):
+            for index in range(len(value)):
+                item_path = path + (index,)
+                item_col, remove_col = st.columns([8, 1])
+                with item_col:
+                    render_list_item(value, index, item_path)
+                with remove_col:
+                    st.write("")
+                    if st.button("✕", key=stable_key(item_path, "remove"), help="Remove item"):
+                        del value[index]
+                        st.rerun()
+            if st.button("+ Add item", key=stable_key(path, "add_item")):
+                value.append(default_list_item(value))
+                st.rerun()
+        return
+
+    parent[key] = render_scalar(value, label, path)
 
 
 def render_list_item(items: list[Any], index: int, path: tuple[Any, ...]) -> None:
@@ -137,8 +144,6 @@ def render_list_item(items: list[Any], index: int, path: tuple[Any, ...]) -> Non
     if isinstance(value, dict):
         with st.expander(label, expanded=False):
             for child_key in list(value):
-                if str(child_key).casefold() == "id":
-                    continue
                 child_path = path + (child_key,)
                 left, right = st.columns([8, 1])
                 with left:
@@ -153,15 +158,13 @@ def render_list_item(items: list[Any], index: int, path: tuple[Any, ...]) -> Non
             with button_col:
                 if st.button("+ Field", key=stable_key(path, "add_field")):
                     clean_key = new_key.strip()
-                    if not clean_key:
-                        st.warning("Enter a field name first.")
-                    elif clean_key.casefold() == "id":
-                        st.warning("ID fields are generated automatically and cannot be edited.")
-                    elif clean_key in value:
-                        st.warning("That field already exists.")
-                    else:
+                    if clean_key and clean_key not in value:
                         value[clean_key] = ""
                         st.rerun()
+                    elif clean_key:
+                        st.warning("That field already exists.")
+                    else:
+                        st.warning("Enter a field name first.")
     elif isinstance(value, list):
         render_value(items, index, path, label)
     else:
@@ -186,10 +189,7 @@ def render_scalar(value: Any, label: str, path: tuple[Any, ...]) -> Any:
         if selected == "number":
             return st.number_input(f"{label} value", value=0.0, key=stable_key(path, "null_number"))
         return st.checkbox(f"{label} value", value=False, key=stable_key(path, "null_bool"))
-
     text = str(value)
-    if str(path[-1]).casefold() == "notes":
-        return st.text_area(label, value=text, key=key, height=200)
     if "\n" in text or len(text) > 120:
         return st.text_area(label, value=text, key=key, height=120)
     return st.text_input(label, value=text, key=key)
@@ -208,7 +208,7 @@ def add_unit(course: dict[str, Any]) -> None:
 def render_course(course: dict[str, Any]) -> None:
     st.subheader("Course details")
     for key in list(course):
-        render_value(course, key, ("course", key), str(key))
+        render_value(course, key, ("course", key), str(key), is_course_root=True)
 
     if not isinstance(course.get("units"), list):
         st.error("The course 'units' field must be a list to use the lesson editor. You can edit or replace it above.")
@@ -221,15 +221,9 @@ def render_course(course: dict[str, Any]) -> None:
             continue
         with st.expander(f"Unit {unit_index + 1}: {unit.get('title', 'Untitled unit')}", expanded=False):
             for field in list(unit):
-                if str(field).casefold() in ("id", "lessons"):
+                if field == "lessons":
                     continue
                 render_value(unit, field, ("unit", unit_index, field), str(field))
-
-            if "notes" in unit:
-                st.markdown("**Preview notes**")
-                with st.container(border=True):
-                    st.markdown(str(unit.get("notes") or ""))
-
             lessons = unit.setdefault("lessons", [])
             if not isinstance(lessons, list):
                 st.error("The unit 'lessons' field must be a list.")
@@ -240,7 +234,7 @@ def render_course(course: dict[str, Any]) -> None:
                     continue
                 with st.expander(f"Lesson {lesson_index + 1}: {lesson.get('title', 'Untitled lesson')}", expanded=False):
                     for field in list(lesson):
-                        if str(field).casefold() in ("id", "questions"):
+                        if field == "questions":
                             continue
                         render_value(lesson, field, ("lesson", unit_index, lesson_index, field), str(field))
                     questions = lesson.setdefault("questions", [])
@@ -252,18 +246,15 @@ def render_course(course: dict[str, Any]) -> None:
                             qtype = question.get("type", "question")
                             with st.expander(f"Question {question_index + 1}: {qtype}", expanded=False):
                                 for field in list(question):
-                                    if str(field).casefold() == "id":
-                                        continue
                                     render_value(question, field, ("question", unit_index, lesson_index, question_index, field), str(field))
                         else:
                             render_list_item(questions, question_index, ("question", unit_index, lesson_index, question_index))
-                    container = st.container(border=True)
-                    qtype = container.selectbox(
+                    qtype = st.selectbox(
                         "Question type to add",
                         QUESTION_TYPES,
                         key=stable_key(("lesson", unit_index, lesson_index), "question_type"),
                     )
-                    if container.button("+ Add question", key=stable_key(("lesson", unit_index, lesson_index), "add_question")):
+                    if st.button("+ Add question", key=stable_key(("lesson", unit_index, lesson_index), "add_question")):
                         questions.append(question_template(qtype))
                         st.rerun()
             if st.button("+ Add lesson", key=stable_key(("unit", unit_index), "add_lesson")):
