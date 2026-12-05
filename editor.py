@@ -249,12 +249,13 @@ def render_course(course: dict[str, Any]) -> None:
                                     render_value(question, field, ("question", unit_index, lesson_index, question_index, field), str(field))
                         else:
                             render_list_item(questions, question_index, ("question", unit_index, lesson_index, question_index))
-                    qtype = st.selectbox(
+                    container = st.container(border=True)
+                    qtype = container.selectbox(
                         "Question type to add",
                         QUESTION_TYPES,
                         key=stable_key(("lesson", unit_index, lesson_index), "question_type"),
                     )
-                    if st.button("+ Add question", key=stable_key(("lesson", unit_index, lesson_index), "add_question")):
+                    if container.button("+ Add question", key=stable_key(("lesson", unit_index, lesson_index), "add_question")):
                         questions.append(question_template(qtype))
                         st.rerun()
             if st.button("+ Add lesson", key=stable_key(("unit", unit_index), "add_lesson")):
