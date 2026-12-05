@@ -21,6 +21,46 @@ QUESTION_TYPES = (
 )
 
 
+def render_value(parent: Any, key: Any, path: tuple[Any, ...], label: str) -> None:
+    """Render and update any editable JSON value; IDs are deliberately immutable."""
+    if str(key).casefold() == "id":
+        return
+    value = parent[key]
+
+    if isinstance(value, dict):
+        with st.expander(label, expanded=False):
+            for child_key in list(value):
+                if str(child_key).casefold() == "id":
+                    continue
+                child_path = path + (child_key,)
+                left, right = st.columns([8, 1])
+                with left:
+                    render_value(value, child_key, child_path, str(child_key))
+                with right:
+                    st.write("")
+                    if st.button("✕", key=stable_key(child_path, "remove"), help=f"Remove {child_key}"):
+                        del value[child_key]
+                        st.rerun()
+
+            add_col, button_col = st.columns([4, 1])
+            with add_col:
+                new_key = st.text_input("New field name", key=stable_key(path, "new_field_name"), label_visibility="collapsed", placeholder="New field name")
+            with button_col:
+                if st.button("+ Field", key=stable_key(path, "add_field")):
+                    clean_key = new_key.strip()
+                    if not clean_key:
+                        st.warning("Enter a field name first.")
+                    elif clean_key.casefold() == "id":
+                        st.warning("ID fields are generated automatically and cannot be edited.")
+                    elif clean_key in value:
+                        st.warning("That field already exists.")
+                    else:
+                        value[clean_key] = ""
+                        st.rerun()
+        return
+
+    parent[key] = render_scalar(value, label, path)
+
 def new_id() -> str:
     """Return a full UUID for generated course and content IDs."""
     return str(uuid.uuid4())
