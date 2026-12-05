@@ -121,23 +121,6 @@ def render_value(parent: Any, key: Any, path: tuple[Any, ...], label: str) -> No
                         st.rerun()
         return
 
-    if isinstance(value, list):
-        with st.expander(f"{label} ({len(value)} items)", expanded=False):
-            for index in range(len(value)):
-                item_path = path + (index,)
-                item_col, remove_col = st.columns([8, 1])
-                with item_col:
-                    render_list_item(value, index, item_path)
-                with remove_col:
-                    st.write("")
-                    if st.button("✕", key=stable_key(item_path, "remove"), help="Remove item"):
-                        del value[index]
-                        st.rerun()
-            if st.button("+ Add item", key=stable_key(path, "add_item")):
-                value.append(default_list_item(value))
-                st.rerun()
-        return
-
     parent[key] = render_scalar(value, label, path)
 
 
