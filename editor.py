@@ -44,7 +44,7 @@ def question_template(question_type: str) -> dict[str, Any]:
     """Create an editable starter question for every type rendered by app.py."""
     common = {"type": question_type, "prompt": ""}
     if question_type in ("multiple_choice", "listen"):
-        common.update({"options": ["Option 1", "Option 2"], "answer": "Option 1"})
+        common.update({"options": ["Option 1", "Option 2", "Option 3"], "answer": "Option 1"})
         if question_type == "listen":
             common["audio_text"] = ""
             common["audio"] = ""
@@ -68,7 +68,13 @@ def stable_key(path: tuple[Any, ...], suffix: str = "value") -> str:
     return f"{st.session_state.editor_token}_{digest}_{suffix}"
 
 
-def default_list_item(items: list[Any]) -> Any:
+def default_list_item(items: list[Any], parent: Any = None, key: Any = None) -> Any:
+    if (
+        isinstance(parent, dict)
+        and str(key).casefold() == "pairs"
+        and str(parent.get("type", "")).casefold() == "match"
+    ):
+        return {"left": "", "right": ""}
     if items:
         first = items[0]
         if isinstance(first, dict):
@@ -138,7 +144,7 @@ def render_value(parent: Any, key: Any, path: tuple[Any, ...], label: str) -> No
             for index, item in enumerate(value):
                 render_list_item(value, index, path + (index,))
             if st.button("+ Add item", key=stable_key(path, "add_item")):
-                value.append(default_list_item(value))
+                value.append(default_list_item(value, parent, key))
                 st.rerun()
         else:
             with st.expander(f"{label} ({len(value)} items)", expanded=False):
@@ -153,7 +159,7 @@ def render_value(parent: Any, key: Any, path: tuple[Any, ...], label: str) -> No
                             del value[index]
                             st.rerun()
                 if st.button("+ Add item", key=stable_key(path, "add_item")):
-                    value.append(default_list_item(value))
+                    value.append(default_list_item(value, parent, key))
                     st.rerun()
         return
 
