@@ -1,0 +1,1338 @@
+{
+  "id": "4a51600a-6c6c-45b8-909a-3d62fa6c92f2",
+  "title": "Votic for English speakers",
+  "from": "en",
+  "to": "vot",
+  "ui_language": "en",
+  "description": "The very first gamified course for learning Votic!",
+  "units": [
+    {
+      "id": "greetings",
+      "title": "Greetings",
+      "topic": "Difficulty 1 · Begin with the starter words included in this course.",
+      "notes": "## Votic basics\n\nVotic uses the Latin alphabet with additional **accents**. Accents should always be included, however, if it is not possible on your device, answers without the proper accents will still be marked as correct. \n\n ## Vocabulary \n\n| Votic | English |\n| --- | --- |\n| tere | hi |\n| miä õõn | I am |\n| siä õõd | you are | \n | -ko | questions marker | \n | üvvä omnikkoa | good morning | \n | üvvä päivää | good day | \n | üvvä ohtõgoa | good evening | \n | üvva üüte | good night | \n\n\n ## Verb conjugation \nAs you can see from the words for _I am_, and _you are_, we use the stem **õõ** to mean to be. The infinitive (simplest form) of the verb is actually **õlla**, however verb stems often differ greatly from their infinitive in Votic. You might also have noticed, that the endings attached onto **õõ-** change depending on who is doing the action. For _miä_(**I**), this is _-n_, and for _siä_(**you**), this is _-d_. \n\n\n ## Asking questions  \n To ask yes/no questions in Votic, attach the ending _-ko_ onto the verb, and switch the subject and verb around. For example _siä õõd_ -> _õõdko siä?_",
+      "lessons": [
+        {
+          "id": "hello",
+          "title": "First words",
+          "difficulty": "Easy",
+          "description": "Try the Votic starter vocabulary.",
+          "questions": [
+            {
+              "type": "multiple_choice",
+              "prompt": "Which Votic word translates to ‘hi / hello’?",
+              "options": [
+                "tere",
+                "miä õõn",
+                "üvvä päivää"
+              ],
+              "answer": "tere"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Which Votic phrase translates to ‘good night’?",
+              "audio": "miä õõn.mp3",
+              "options": [
+                "tere",
+                "miä õõn",
+                "üvvä üüte"
+              ],
+              "answer": "üvvä üüte"
+            },
+            {
+              "type": "word_bank",
+              "prompt": "Build the phrase for ‘good morning’. Use the word tiles in order.",
+              "words": [
+                "üvvä",
+                "õõn",
+                "tere",
+                "omnikkoa"
+              ],
+              "answer": "üvvä omnikkoa"
+            },
+            {
+              "type": "match",
+              "prompt": "Match the Votic starter phrase with its meaning.",
+              "pairs": [
+                {
+                  "left": "tere",
+                  "right": "hi / hello"
+                },
+                {
+                  "left": "miä õõn",
+                  "right": "I am"
+                }
+              ]
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Which Votic phrase translates to ‘you are’?",
+              "options": [
+                "tere",
+                "siä õõd",
+                "miä õõn"
+              ],
+              "answer": "siä õõd"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Which Votic phrase translates to ‘good day’?",
+              "options": [
+                "üvvä päivää",
+                "miä õõn",
+                "üvvä üüte"
+              ],
+              "answer": "üvvä päivää"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Which Votic phrase translates to ‘good evening’?",
+              "options": [
+                "üvvä omnikkoa",
+                "üvvä ohtõgoa",
+                "üvvä päivää"
+              ],
+              "answer": "üvvä ohtõgoa"
+            }
+          ]
+        },
+        {
+          "id": "listen-hello",
+          "title": "Listening practice",
+          "difficulty": "Easy",
+          "description": "Listen to the Votic starter vocabulary.",
+          "questions": [
+            {
+              "type": "listen",
+              "prompt": "Listen and choose the spoken phrase.",
+              "audio": "üvvä päivää.mp3",
+              "options": [
+                "üvvä päivää",
+                "üvvä omnikkoa",
+                "üvvä ohtõgoa"
+              ],
+              "answer": "üvvä päivää"
+            },
+            {
+              "type": "listen",
+              "prompt": "Listen and choose the spoken phrase.",
+              "audio": "miä õõn.mp3",
+              "options": [
+                "miä õõn",
+                "siä õõd",
+                "õõdko siä?"
+              ],
+              "answer": "miä õõn"
+            },
+            {
+              "type": "listen",
+              "prompt": "Listen and choose the spoken phrase.",
+              "audio": "üvvä omnikkoa.mp3",
+              "options": [
+                "üvvä üüte",
+                "üvvä päivää",
+                "üvvä omnikkoa"
+              ],
+              "answer": "üvvä omnikkoa"
+            },
+            {
+              "type": "listen",
+              "prompt": "Listen and choose the spoken word.",
+              "audio": "tere.mp3",
+              "options": [
+                "miä õõn",
+                "tere",
+                "siä õõd"
+              ],
+              "answer": "tere"
+            },
+            {
+              "type": "listen",
+              "prompt": "Listen and choose the spoken phrase.",
+              "audio": "üvvä üüte.mp3",
+              "options": [
+                "üvvä üüte",
+                "tere",
+                "õõdko siä?"
+              ],
+              "answer": "üvvä üüte"
+            },
+            {
+              "type": "listen",
+              "prompt": "Listen and choose the spoken phrase.",
+              "audio": "siä õõd.mp3",
+              "options": [
+                "üvvä päivää",
+                "siä õõd",
+                "miä õõn"
+              ],
+              "answer": "siä õõd"
+            },
+            {
+              "type": "listen",
+              "prompt": "Listen and choose the spoken phrase.",
+              "audio": "üvvä ohtõgoa.mp3",
+              "options": [
+                "üvvä ohtõgoa",
+                "tere",
+                "õõdko siä?"
+              ],
+              "answer": "üvvä ohtõgoa"
+            },
+            {
+              "type": "listen",
+              "prompt": "Listen and choose the spoken phrase.",
+              "audio": "õõdko siä.mp3",
+              "options": [
+                "üvvä omnikkoa",
+                "miä õõn",
+                "õõdko siä?"
+              ],
+              "answer": "õõdko siä?"
+            }
+          ]
+        },
+        {
+          "id": "writing_hello",
+          "title": "Writing pactise",
+          "difficulty": "Medium",
+          "description": "Practise writing sentences using your first words.",
+          "questions": [
+            {
+              "type": "write",
+              "prompt": "Translate ‘hi, Petteri’ into Votic.",
+              "answer": "tere, Petteri",
+              "accepted": [
+                "tere, Petteri",
+                "üvvä päivää, Petteri"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Translate ‘good morning, are you Petteri?’ into Votic.",
+              "answer": "üvvä omnikkoa, õõdko siä Petteri?",
+              "accepted": [
+                "üvvä omnikkoa, õõdko siä Petteri?"
+              ]
+            },
+            {
+              "type": "gap",
+              "prompt": "Complete the sentence: 'Good day’",
+              "sentence": "üvvä ___ .",
+              "answer": "päivää"
+            },
+            {
+              "type": "write",
+              "prompt": "Translate ‘good evening, I am Petteri’ into Votic.",
+              "answer": "üvvä ohtõgoa, miä õõn Petteri",
+              "accepted": [
+                "üvvä ohtõgoa, miä õõn Petteri",
+                "tere ohtõgoa, miä õõn Petteri"
+              ]
+            },
+            {
+              "type": "gap",
+              "prompt": "Complete the sentence: ‘Good night.’",
+              "sentence": "üvvä ___.",
+              "answer": "üüte"
+            },
+            {
+              "type": "write",
+              "prompt": "Translate ‘hi’ into Votic.",
+              "answer": "tere",
+              "accepted": [
+                "tere"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Translate ‘Good day, are you Igor?’ into Votic.",
+              "answer": "üvvä päivää, õõdko siä Igor?",
+              "accepted": [
+                "üvvä päivää, õõdko siä Igor?"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Translate ‘Good night, I am Igor’ into Spanish.",
+              "answer": "üvvä üüte, miä õõn Igor",
+              "accepted": [
+                "üvvä üüte, miä õõn Igor"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first words",
+      "title": "Other pronouns, to be, adjectives",
+      "topic": "Difficulty 1 · Learn some basic adjectives to describe people.",
+      "notes": "### Votic, Basics 2 \n\n ## Vocabulary \n\n| Votic | English |\n| --- | --- |\n| tämä | he, she |\n| on | is |\n| müü | we | \n | müü õõmmõ | we are | \n | tüü õõttõ | you (pl) are | \n | nämäd | they | \n | nämäd õlla | they are | \n | vaďďalain | Votic  person | \n | venäläin | Russian |\n | soomolain | Finn |\n | virolain | Estonian\n | vaďďalaizõd | Votic people |\n | venäläized | Russians |\n | soomolaizõd | Finns |\n | virolaizõd | Estonians |\n\n ## Verb conjugation \n We have now learnt two more verb endings: **-mmõ(or -mme)** for _we_, and **ttõ (or -tte)** for _you_(plural) (**on** and **õlla** are irregular) . \n\n ## 'You' \n There are two ways to say _you_ in Votic: **siä** for one person, and **tüü** for multiple people. \n\n ## Plurals \n The plural ending in Votic is **-d**, however you will notice that is words like **vaďďalaizõd**, we haven't just added the **-d** ending, we've also added an extra vowel, and changed the **n** -> **z**. The reasons for these changes will be covered in following lessons, right now, just learn this unit's vocabulary.",
+      "lessons": [
+        {
+          "id": "2.1",
+          "title": "First words",
+          "difficulty": "Easy",
+          "description": "Try the Votic starter vocabulary.",
+          "questions": [
+            {
+              "type": "multiple_choice",
+              "prompt": "Which Votic word translates to ‘he / she'?",
+              "options": [
+                "tämä",
+                "müü",
+                "tüü"
+              ],
+              "answer": "tämä"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Which Votic phrase translates to ‘we are’?",
+              "options": [
+                "tüü õõttõ",
+                "nämäd õlla",
+                "müü õõmmõ"
+              ],
+              "answer": "müü õõmmõ"
+            },
+            {
+              "type": "word_bank",
+              "prompt": "Build the phrase for ‘they are’. Use the word tiles in order.",
+              "words": [
+                "nämäd",
+                "õõn",
+                "õõttõ",
+                "õlla",
+                "õõmmõ"
+              ],
+              "answer": "nämäd õlla"
+            },
+            {
+              "type": "match",
+              "prompt": "Match the Votic starter phrase with its meaning.",
+              "pairs": [
+                {
+                  "left": "tämä on",
+                  "right": "he/she is"
+                },
+                {
+                  "left": "tüü õõttõ",
+                  "right": "you (pl) are"
+                }
+              ]
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Which Votic phrase translates to ‘Votic person’?",
+              "options": [
+                "vaďďalain",
+                "venäläin",
+                "soomolain"
+              ],
+              "answer": "vaďďalain"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Which Votic phrase translates to ‘Russian person’?",
+              "options": [
+                "virolain",
+                "soomolain",
+                "venäläin"
+              ],
+              "answer": "venäläin"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Which Votic phrase translates to ‘Finnish person’?",
+              "options": [
+                "vaďďalain",
+                "soomolain",
+                "venäläin"
+              ],
+              "answer": "soomolain"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Which Votic phrase translates to ‘Estonian person’?",
+              "options": [
+                "venäläin",
+                "virolain",
+                "vaďďalain"
+              ],
+              "answer": "virolain"
+            },
+            {
+              "type": "match",
+              "prompt": "Match the Votic nationality with its plural form.",
+              "pairs": [
+                {
+                  "left": "vaďďalain",
+                  "right": "vaďďalaizõd"
+                },
+                {
+                  "left": "venäläin",
+                  "right": "venäläized"
+                },
+                {
+                  "left": "soomolain",
+                  "right": "soomolaizõd"
+                },
+                {
+                  "left": "virolain",
+                  "right": "virolaizõd"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "Listening practice",
+          "difficulty": "Easy",
+          "description": "Listen to the Votic words.",
+          "questions": [
+            {
+              "type": "listen",
+              "prompt": "Listen and choose the spoken phrase.",
+              "audio": "virolain.mp3",
+              "options": [
+                "tämä on",
+                "virolain",
+                "õlla"
+              ],
+              "answer": "virolain"
+            },
+            {
+              "type": "listen",
+              "prompt": "Listen and choose the spoken phrase.",
+              "audio": "venäläin.mp3",
+              "options": [
+                "miä õõn",
+                "venäläin",
+                "nämäd?"
+              ],
+              "answer": "venäläin"
+            },
+            {
+              "type": "listen",
+              "prompt": "Listen and choose the spoken phrase.",
+              "audio": "soomolain.mp3",
+              "options": [
+                "venäläin",
+                "vaďďalain",
+                "soomolain"
+              ],
+              "answer": "soomolain"
+            },
+            {
+              "type": "listen",
+              "prompt": "Listen and choose the spoken word.",
+              "audio": "tämä on.mp3",
+              "options": [
+                "miä õõn",
+                "tämä on",
+                "vaďďalain"
+              ],
+              "answer": "tämä on"
+            },
+            {
+              "type": "listen",
+              "prompt": "Listen and choose the spoken phrase.",
+              "audio": "müü õõmmõ.mp3",
+              "options": [
+                "müü õõmmõ",
+                "tüü õõttõõ",
+                "soomolain"
+              ],
+              "answer": "müü õõmmõ"
+            },
+            {
+              "type": "listen",
+              "prompt": "Listen and choose the spoken phrase.",
+              "audio": "vaďďalain.mp3",
+              "options": [
+                "nämäd ŏlla",
+                "on",
+                "vaďďalain"
+              ],
+              "answer": "vaďďalain"
+            },
+            {
+              "type": "listen",
+              "prompt": "Listen and choose the spoken phrase.",
+              "audio": "tüü õõttõ.mp3",
+              "options": [
+                "nämäd õlla",
+                "tüü õõttõ",
+                "tämä on"
+              ],
+              "answer": "tüü õõttõ"
+            },
+            {
+              "type": "listen",
+              "prompt": "Listen and choose the spoken phrase.",
+              "audio": "nämäd õlla.mp3",
+              "options": [
+                "nämäd õlla",
+                "virolain",
+                "venäläin?"
+              ],
+              "answer": "nämäd õlla"
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "Writing pactise",
+          "difficulty": "Medium",
+          "description": "Practise writing sentences using your first words.",
+          "questions": [
+            {
+              "type": "write",
+              "prompt": "Translate ‘I am a Votic person’ into Votic.",
+              "answer": "miä õõn vaďďalain",
+              "accepted": [
+                "miä õõn vaďďalain"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Translate ‘Is she a Finn?’ into Votic.",
+              "answer": "Onko tämä soomolain?",
+              "accepted": [
+                "onko tämä soomolain?"
+              ]
+            },
+            {
+              "type": "gap",
+              "prompt": "Complete the sentence: 'They are Russians'",
+              "sentence": "nämäd ___ venäläized.",
+              "answer": "õlla"
+            },
+            {
+              "type": "write",
+              "prompt": "Translate ‘We are Estonians, you are Votic people’ into Votic.",
+              "answer": "müü õõmmõ virolaizõd tüü õõttõ vaďďalaizõd",
+              "accepted": [
+                "müü õõmmõ virolaizõd, tüü õõttõ vaďďalaizõd"
+              ]
+            },
+            {
+              "type": "gap",
+              "prompt": "Complete the sentence: ‘Are you an Estonian?’",
+              "sentence": "___ siä virolain?",
+              "answer": "õõdko"
+            },
+            {
+              "type": "write",
+              "prompt": "Translate ‘Hi, I am a russian’ into Votic.",
+              "answer": "tere, miä õõn venäläin",
+              "accepted": [
+                "tere, miä õõn venäläin"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Translate ‘Good day, are you a Finn?’ into Votic.",
+              "answer": "üvvä päivää, õõdko siä soomolain?",
+              "accepted": [
+                "üvvä päivää, õõdko siä soomolain?"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Translate ‘Finns, Russians, Estonians, Votic people’ into Spanish.",
+              "answer": "soomolaizõd, venäläized, virolaizõd, vaďďalaizõd",
+              "accepted": [
+                "soomolaizõd, venäläized, virolaizõd, vaďďalaizõd"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inessive",
+      "title": "Sauna!",
+      "topic": "Difficulty 1 · Use the inessive case",
+      "notes": "## Inessive case and nouns\n\n In English, we use prepositions to express how one object relates in another. For example, in 'The keys are inside the drawer', 'inside' is a preposition. However, in Votic, most prepositions are expressed by adding endings onto the end of nouns. These are called **cases** \n The case we will look at in this unit is the **inessive case**. This is formed by adding **-z** onto the end of words. For example: \n - **sauna** -> **saunaz**\n - **koto** -> **kooz**\n\n ## Vocabulary \n\n| Votic | English |\n| --- | --- |\n| sauna | sauna, bath house |\n| koto | house |\n| čülä | village | \n | lafkõ | shop | \n | čerikko | church | \n | boľnittsõ | hospital | \n | lidnõ | town | \n | jõči | river | \n | čülme | cold | \n | lämmi | warm | \n | märče | wet | \n | kuivõ | dry | \n | ja | and |\n\n\n ## Consonant gradation \n Votic has a feature called **consonant gradation**. Basically,  what this means is that some consonants have a **weak grade** and a **strong grade**. In the nominative case(the simplest form of a word before endings are added - the form you find in a dictionary), words are in the strong grade. However, when specific endings are added, certain consonant changes happen. Instead of giving you all of these changes at once, like most courses do, let's sintead just learn the two changes which are relevant to this unit: \n - k (strong) -> g (weak) \n - t (strong) -> - (weak, disappears). \n\n## It's cold in the sauna!\nIn English, when we form sentences like this, we generally put the 'in the ...' phrase at the end. However, in Finnic languages like Votic, we say 'In ... is cold'. So, 'It's cold in the sauna' would be 'saunaz on čülme'.\n\n## Articles\nThe words 'a', 'an', and 'the' are called **articles**.  In English, we use them to specify whether something is definite or indefinite, as in '**a** chair' vs '**the** chair'. However, these have no equivalent in Votic, so we just tell by the context instead,",
+      "lessons": [
+        {
+          "id": "3.0",
+          "title": "Inessive case practise",
+          "difficulty": "Easy",
+          "description": "Practise using the inessive case using the nouns from this unit",
+          "questions": [
+            {
+              "type": "write",
+              "prompt": "Put 'sauna' into the inessive case",
+              "answer": "saunaz",
+              "accepted": [
+                "saunaz"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Put 'koto' into the inessive case",
+              "answer": "kooz",
+              "accepted": [
+                "kooz"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Put 'čülä' into the inessive case",
+              "answer": "čüläz",
+              "accepted": [
+                "čüläz"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Put 'lafkõ' into the inessive case",
+              "answer": "lafgõz",
+              "accepted": [
+                "lafgõz"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Put 'čerikko' into the inessive case",
+              "answer": "čerikkoz",
+              "accepted": [
+                "čerikkoz"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Put 'boľnittsõ' into the inessive case",
+              "answer": "boľnittsõz",
+              "accepted": [
+                "boľnittsõz"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Put 'lidnõ' into the inessive case",
+              "answer": "lidnõz",
+              "accepted": [
+                "lidnõz"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Put 'jõči' into the inessive case",
+              "answer": "jõčiz",
+              "accepted": [
+                "jõčiz"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.1",
+          "title": "First words",
+          "difficulty": "Easy",
+          "description": "Learn this unit's vocabulary",
+          "questions": [
+            {
+              "type": "multiple_choice",
+              "prompt": "Which Votic word translates to ‘church’?",
+              "options": [
+                "lidnõ",
+                "jõči",
+                "čerikko"
+              ],
+              "answer": "čerikko"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Which Votic phrase translates to ‘hospital’?",
+              "options": [
+                "boľnittsõ",
+                "märče",
+                "lafkõ"
+              ],
+              "answer": "boľnittsõ"
+            },
+            {
+              "type": "word_bank",
+              "prompt": "Translate 'It is warm in the hospital'. Use the word tiles in order.",
+              "words": [
+                "üvvä",
+                "boľnittsõz",
+                "lämmi",
+                "on"
+              ],
+              "answer": "boľnittsõz on lämmi"
+            },
+            {
+              "type": "match",
+              "prompt": "Match the Votic adjective with its meaning.",
+              "pairs": [
+                {
+                  "left": "čülme",
+                  "right": "cold"
+                },
+                {
+                  "left": "lämmi",
+                  "right": "warm"
+                },
+                {
+                  "left": "märče",
+                  "right": "wet"
+                },
+                {
+                  "left": "kuivõ",
+                  "right": "dry"
+                }
+              ]
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Which Votic word translates to ‘town’?",
+              "options": [
+                "jõči",
+                "lidnõ",
+                "sauna"
+              ],
+              "answer": "lidnõ"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Which Votic word translates to ‘village’?",
+              "options": [
+                "čülä",
+                "koto",
+                "sauna"
+              ],
+              "answer": "čülä"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Which Votic phrase translates to ‘house’?",
+              "options": [
+                "sauna",
+                "koto",
+                "jõči"
+              ],
+              "answer": "koto"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "What Votic word translates to 'river'",
+              "options": [
+                "jafkõ",
+                "boľnittsõ",
+                "jõči"
+              ],
+              "answer": "jõči"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "What word translates to 'shop'",
+              "options": [
+                "jafkõ",
+                "ja",
+                "lidnõ"
+              ],
+              "answer": "jafkõ"
+            }
+          ]
+        },
+        {
+          "id": "475a0483-8e71-4bbd-9e97-00e7ae730724",
+          "title": "Sentence practise",
+          "difficulty": "Medium",
+          "description": "Practise using the vocabulary from this unit using word bank excersises",
+          "questions": [
+            {
+              "type": "word_bank",
+              "prompt": "Translate the sentence 'It's warm and wet in the sauna' into Votic using the options from the word bank in order",
+              "words": [
+                "lämmi",
+                "saunaz",
+                "on",
+                "märče",
+                "ja"
+              ],
+              "answer": "saunaz on lämmi ja märče"
+            },
+            {
+              "type": "word_bank",
+              "prompt": "Translate the sentence 'It's cold in the house' into Votic using the options from the word bank in order",
+              "words": [
+                "čülme",
+                "on",
+                "kooz"
+              ],
+              "answer": "kooz on čülme"
+            },
+            {
+              "type": "word_bank",
+              "prompt": "Translate the sentence 'It's dry in the hospital' into Votic using the options from the word bank in order",
+              "words": [
+                "boľnittsõz",
+                "kuivõ",
+                "on"
+              ],
+              "answer": "boľnittsõz on kuivõ"
+            },
+            {
+              "type": "word_bank",
+              "prompt": "Translate the sentence 'It's cold and wet in the river' into Votic using the options from the word bank in order",
+              "words": [
+                "ja",
+                "märče",
+                "jõčiz",
+                "on",
+                "čülme"
+              ],
+              "answer": "Jõčiz on čülme ja märče"
+            },
+            {
+              "type": "word_bank",
+              "prompt": "Translate the sentence 'A village and a town' into Votic using the options from the word bank in order",
+              "words": [
+                "ja",
+                "čülä",
+                "lidnõ"
+              ],
+              "answer": "čülä ja lidnõ"
+            },
+            {
+              "type": "word_bank",
+              "prompt": "Translate the sentence 'It's warm in the shop' into Votic using the options from the word bank in order",
+              "words": [
+                "jafgõz",
+                "lämmi",
+                "on"
+              ],
+              "answer": "jafgõz on lämmi"
+            },
+            {
+              "type": "word_bank",
+              "prompt": "Translate the sentence 'It's dry in the church' into Votic using the options from the word bank in order",
+              "words": [
+                "kuivõ",
+                "čerikkoz",
+                "on"
+              ],
+              "answer": "čerikkoz on kuivõ"
+            }
+          ]
+        },
+        {
+          "id": "f776790a-f047-4e1d-a073-626fc8f6fce7",
+          "title": "Listening practise",
+          "difficulty": "Medium",
+          "description": "Practise listening",
+          "questions": [
+            {
+              "type": "listen",
+              "prompt": "Listen and translate into English",
+              "options": [
+                "It's cold in the sauna",
+                "It's cold in the hospital"
+              ],
+              "answer": "It's cold in the sauna",
+              "audio_text": "Saunaz on čülme",
+              "audio": "saunaz on čülme.mp3"
+            },
+            {
+              "type": "listen",
+              "prompt": "Listen and translate into English",
+              "options": [
+                "It's warm in the hospital",
+                "It's dry in the hospital"
+              ],
+              "answer": "It's dry in the hospital",
+              "audio_text": "Boľnittsõz on kuivõ",
+              "audio": "boľnittsõz on kuivõ.mp3"
+            },
+            {
+              "type": "listen",
+              "prompt": "Listen and translate into English",
+              "options": [
+                "It's wet in the house",
+                "It's wet in the shop"
+              ],
+              "answer": "It's dry in the shop",
+              "audio_text": "Lafgõz on märče",
+              "audio": "lafgõz on märče"
+            },
+            {
+              "type": "listen",
+              "prompt": "Listen and translate into English",
+              "options": [
+                "It's warm in the town",
+                "It's warm in the village"
+              ],
+              "answer": "It's warm in the town",
+              "audio_text": "Lidnõz on lämmi",
+              "audio": "lidnõz on lämmi.mp3"
+            },
+            {
+              "type": "listen",
+              "prompt": "Listen and translate into English",
+              "options": [
+                "It is cold in the church?",
+                "It is cold in the river?"
+              ],
+              "answer": "It is cold in the church",
+              "audio_text": "Čerikkoz on čülme?",
+              "audio": "čerikkoz onko čülme.mp3"
+            }
+          ]
+        },
+        {
+          "id": "8f7eaaea-7dac-4f6d-9439-095e1dfc9633",
+          "title": "Writing practise",
+          "difficulty": "Easy",
+          "description": "Practise writing sentences in Votic",
+          "questions": [
+            {
+              "type": "write",
+              "prompt": "Translate 'It's dry in the church' into Votic",
+              "answer": "Čerikkoz on kuivõ",
+              "accepted": [
+                "Čerikkoz on kuivõ"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Translate 'It's warm in the house' into Votic",
+              "answer": "Kooz on lämmi",
+              "accepted": [
+                "Kooz on lämmi"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "It's cold and wet in the shop",
+              "answer": "Lafgõz on čülme ja märče",
+              "accepted": [
+                "Lafgõz on čülme ja märče"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Translate 'It is warm in the sauna' into Votic",
+              "answer": "Saunaz on lämmi?",
+              "accepted": [
+                "Saunaz onko lämmi"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Translate 'It is cold in the village?' into Votic",
+              "answer": "Čüläz on čülme?",
+              "accepted": [
+                "Čüläz onko čülme?"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Translate 'It's cold in the river' into Votic",
+              "answer": "Jõčiz on čülme",
+              "accepted": [
+                "Jõčiz on čülme"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Translate 'It's wet in the town' into Votic",
+              "answer": "Lidnõz on märče",
+              "accepted": [
+                "Lidnõz on märče"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "It's warm and dry in the hospital",
+              "answer": "Boľnittsõz on lämmi ja kuivõ",
+              "accepted": [
+                "Boľnittsõz on lämmi ja kuivõ"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dec88aaf-cc8c-465d-a129-ca4783eae446",
+      "title": "Possession",
+      "topic": "Learn the genitive case with pronouns and other nouns, and learn some more common objects",
+      "notes": "# Votic genitive case\n## Vocabulary\n| Votic | English |\n| --- | --- |\n| minu | my |\n| sinu | your |\n| meije | our |\n| teije | your |\n| näije | their |\n| tämä | his, her |\n| čirjõ | book |\n| sõna | word |\n| sõnačirjõ | dictionary |\n| poikõ | boy |\n| tüttö | girl |\n| stooli | chair |\n| akkunõ | window |\n| čaškõ | cup |\n| čainikkõ | kettle |\n| üvä | good |\n| suuri | big |\n\n## More consonant gradation rules\n- kk -> k\n- tt -> t\n- fk -> vg\n- šk -> žg\n\n## More about consonant gradation and cases\nLast unit, we learnt that whenever you add an ending onto the end of a word, consonant gradation applies. However, that was quite an oversimplification. To go into more detail, when a syllable that started open (didn't end in a consonant) turns closed (ends in a consonant), the gradation occurs. This means that only the **last** syllable will change. \n\n### Exceptions in the genitive case\nThe genitive case is quite weird in Votic, because it is the only case that **doesn't** add an ending. However, this has not always been the case - the genitive used to be marked with '-n'. This meant that words in the genitive used to end in **closed** syllables, so consonant gradation would occur. In modern Votic, even though the '-n' still isn't there, we still change the consonants. \n\nThere is also another key change in the genitive case: words that end in '-õ' in the nominitive, end in '-a'. For example 'akkunõ' (window)  -> 'akkuna' (winow's)\n\n### Exceptions in the inessive case\nIn the inessive case unit, we learnt that the inessive on 'čerikko' is 'čerikkoz', however, in this lesson, we learnt that 'kk' goes to a single 'k' in the weak grade. That is because in the inessive case, double consonants and consonant clusters like 'kk' and 'tt' which should change, don't.",
+      "lessons": [
+        {
+          "id": "575a676c-297f-4702-83fc-e78086ced9db",
+          "title": "Possessive pronouns",
+          "difficulty": "Easy",
+          "description": "Learn the possessive pronouns in Votic",
+          "questions": [
+            {
+              "type": "multiple_choice",
+              "prompt": "What is 'my' in Votic?",
+              "options": [
+                "sinu",
+                "minu",
+                "meije"
+              ],
+              "answer": "minu"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "What is 'your' in Votic (when speaking to one person)?",
+              "options": [
+                "teije",
+                "sinu",
+                "meije"
+              ],
+              "answer": "sinu"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "What is 'his/her' in Votic?",
+              "options": [
+                "tämä",
+                "näije",
+                "meije"
+              ],
+              "answer": "tämä"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "What is 'our' in Votic?",
+              "options": [
+                "meije",
+                "minu",
+                "näije"
+              ],
+              "answer": "meije"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "What is 'your' in Votic (when speaking to multiple people)?",
+              "options": [
+                "sinu",
+                "näije",
+                "teije"
+              ],
+              "answer": "teije"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "What is 'their' in Votic?",
+              "options": [
+                "näije",
+                "minu",
+                "tämä"
+              ],
+              "answer": "näije"
+            },
+            {
+              "type": "match",
+              "prompt": "Match the English to the Votic",
+              "pairs": [
+                {
+                  "left": "my",
+                  "right": "minu"
+                },
+                {
+                  "left": "our",
+                  "right": "meije"
+                },
+                {
+                  "left": "your (singular)",
+                  "right": "sinu"
+                },
+                {
+                  "left": "your (plural)",
+                  "right": "teije"
+                },
+                {
+                  "left": "his/her",
+                  "right": "tämä"
+                },
+                {
+                  "left": "their",
+                  "rights": "näijed"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "925bc9ff-12cd-4d01-8e7f-804c0e170d50",
+          "title": "Basic nouns",
+          "difficulty": "Easy",
+          "description": "Practise the basic nouns from this skill",
+          "questions": [
+            {
+              "type": "multiple_choice",
+              "prompt": "Select the item that means 'book'",
+              "options": [
+                "sõna",
+                "čirjõ",
+                "poikõ"
+              ],
+              "answer": "čirjõ"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Select the word that means 'girl'",
+              "options": [
+                "tüttö",
+                "poikõ",
+                "suuri"
+              ],
+              "answer": "tüttö"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Select the word that means 'word'",
+              "options": [
+                "sõna",
+                "poikõ",
+                "čaškõ"
+              ],
+              "answer": "sõna"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Select the word that means 'boy'",
+              "options": [
+                "akkunõ",
+                "sõnačirjõ",
+                "poikõ"
+              ],
+              "answer": "poikõ"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Select the word that means 'dictionary'",
+              "options": [
+                "čainikkõ",
+                "sõnačirjõ",
+                "čaškõ"
+              ],
+              "answer": "sõnačirjõ"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Select the word that means 'cup'",
+              "options": [
+                "čaškõ",
+                "čainikkõ",
+                "akkunõ"
+              ],
+              "answer": "čaškõ"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Select the word that means 'chair'",
+              "options": [
+                "čainikkõ",
+                "akkunõ",
+                "stooli"
+              ],
+              "answer": "stooli"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Select the word that means 'kettle'",
+              "options": [
+                "poikõ",
+                "ćainikkõ",
+                "akkunõ"
+              ],
+              "answer": "čainikkõ"
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Select the word that means 'window'",
+              "options": [
+                "akkunõ",
+                "sõnačirjõ",
+                "čirjõ"
+              ],
+              "answer": "akkunõ"
+            },
+            {
+              "type": "match",
+              "prompt": "Select the matching pairs",
+              "pairs": [
+                {
+                  "left": "word",
+                  "right": "sõna"
+                },
+                {
+                  "left": "book",
+                  "right": "čirjõ"
+                },
+                {
+                  "left": "dictionary",
+                  "right": "sõnačirjõ"
+                },
+                {
+                  "left": "boy",
+                  "right": "poikõ"
+                },
+                {
+                  "left": "girl",
+                  "right": "tüttö"
+                },
+                {
+                  "left": "cup",
+                  "right": "čaškõ"
+                },
+                {
+                  "left": "kettle",
+                  "right": "čaikkinõ"
+                },
+                {
+                  "left": "chair",
+                  "right": "stooli"
+                },
+                {
+                  "left": "window",
+                  "right": "akkunõ"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "7e703f85-6742-467c-a0dd-081b54e1bc91",
+          "title": "Genitive case practise",
+          "difficulty": "Medium",
+          "description": "Practise using the genitive case",
+          "questions": [
+            {
+              "type": "write",
+              "prompt": "Put 'čerikko' into the genitive case",
+              "answer": "čeriko",
+              "accepted": [
+                "čeriko"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Put 'poikõ' into the genitive case",
+              "answer": "poiga",
+              "accepted": [
+                "poiga"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Put 'tüttö' into the genitive case",
+              "answer": "tütö",
+              "accepted": [
+                "tütö"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Put 'čirjõ' into the genitive case",
+              "answer": "čirja",
+              "accepted": [
+                "čirja"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Put 'lafkõ' into the genitive case",
+              "answer": "lavga",
+              "accepted": [
+                "lavga"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Put 'čaškõ' into the genitive case",
+              "answer": "čažga",
+              "accepted": [
+                "čažga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "19b2673c-ab46-494b-a6a2-d52b07858b90",
+          "title": "Writing practise",
+          "difficulty": "Difficult",
+          "description": "",
+          "questions": [
+            {
+              "type": "write",
+              "prompt": "Translate 'My dictionary is good' into Votic",
+              "answer": "Minu sõnačirjõ on üvä",
+              "accepted": [
+                "Minu sõnačirjõ on üvä"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Translate 'Our book's word is big' into Votic",
+              "answer": "Meije čirja sõna on suuri",
+              "accepted": [
+                "Meije čorja sõna on üvä"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Translate 'Your (pl.) kettle and your (pl.) window' into Votic",
+              "answer": "Teije čainikkõ ja teije akkunõ",
+              "accepted": [
+                "Teije čainikkõ ja teike akkunõ"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Translate 'They boy's chair' into Votic",
+              "answer": "Poiga stooli",
+              "accepted": [
+                "Poiga stooli"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Translate 'Your (sg.) town is big' into Votic",
+              "answer": "Sinu lidnõ on suuri",
+              "accepted": [
+                "Sinu lidnõ on suuri"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Translate 'Her cup is good' into Votic",
+              "answer": "Tämä čaškõ on üvä",
+              "accepted": [
+                "Tämä čaškõ on üvä"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Translate 'The shop's kettle is good' into Votic",
+              "answer": "Lavga čainikkõ on üvä",
+              "accepted": [
+                "Lavga čainikkõ on üvä"
+              ]
+            },
+            {
+              "type": "write",
+              "prompt": "Translate 'Their girl's chair is big' into Votic",
+              "answer": "Naije tütö stooli on suuri",
+              "accepted": [
+                "Naije tütö stooli on suuri"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
