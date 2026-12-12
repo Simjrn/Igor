@@ -10,20 +10,26 @@ from typing import Any
 import streamlit as st
 
 import base64
-import streamlit as st
-
+import re
 
 def svg_emoji(svg_path: str, size_em: float = 1.2) -> str:
   with open(svg_path, "r", encoding="utf-8") as f:
-    b64 = base64.b64encode(f.read().encode("utf-8")).decode("utf-8")
+    svg = f.read()
+
+  # Strip XML declarations or doctypes that break inline HTML
+  svg = re.sub(r"<\?xml.*?\?>|<!DOCTYPE.*?>", "", svg, flags=re.DOTALL).strip()
+
+  # Wrap in a sized inline span so it behaves like an emoji
   return (
-      f'<img src="data:image/svg+xml;base64,{b64}" '
-      f'style="width:{size_em}em; height:{size_em}em; '
-      f'vertical-align:-0.2em; display:inline-block;" />'
+      f'<span style="display:inline-flex; align-items:center; '
+      f"width:{size_em}em; height:{size_em}em; "
+      f'vertical-align:-0.2em;">{svg}</span>'
   )
 
 
-st.markdown(f"Status: {svg_emoji('votic.svg')} Votic!", unsafe_allow_html=True)
+ICON = svg_emoji("votic.svg")
+st.markdown(f"Testing icon: {ICON} Hello!", unsafe_allow_html=True)
+
 
 
 ROOT = Path(__file__).parent
