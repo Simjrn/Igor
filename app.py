@@ -39,8 +39,6 @@ def svg_emoji(svg_path: str, size_em: float = 1.2) -> str:
 
 
 ICON = svg_emoji("votic.svg")
-st.markdown(f"Testing icon: {ICON} Hello!", unsafe_allow_html=True)
-
 
 ROOT = Path(__file__).parent
 COURSES_DIR = ROOT / "courses"
@@ -376,3 +374,6 @@ def render_app() -> None:
 
 
 render_app()
+
+st.markdown(f"Testing icon: {ICON} Hello!", unsafe_allow_html=True)
+
