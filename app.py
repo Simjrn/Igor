@@ -38,7 +38,7 @@ def svg_emoji(
       f"{paths}</svg>"
   )
 
-ICON = svg_emoji("your_file.svg", size_em=1.5, crop_to_icon=False)
+ICON = svg_emoji("votic.svg", size_em=1.5, crop_to_icon=False)
 
 ROOT = Path(__file__).parent
 COURSES_DIR = ROOT / "courses"
