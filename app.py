@@ -12,33 +12,23 @@ import streamlit as st
 import base64
 import re
 
-def svg_emoji(
-    svg_path: str, size_em: float = 1.4, crop_to_icon: bool = False
-) -> str:
+def svg_emoji(svg_path: str, size_em: float = 1.4) -> str:
   with open(svg_path, "r", encoding="utf-8") as f:
     svg = f.read()
 
-  # Grab everything from the first <path to </svg>
-  paths = svg[svg.find("<path") : svg.rfind("</svg>")]
+  # Remove XML declaration
+  svg = re.sub(r"<\?xml.*?\?>", "", svg).strip()
 
-  if crop_to_icon:
-    # Keep only the 3rd <path> (the red puzzle piece)
-    third_path_start = paths.rfind("<path")
-    paths = paths[third_path_start:]
-    viewbox = "345 64 270 270"
-    style = f"width:{size_em}em; height:{size_em}em;"
-  else:
-    # Keep all 3 <path> tags (blue background + white diamond + red icon)
-    viewbox = "0 0 960 548"
-    style = f"height:{size_em}em; width:auto;"
-
-  return (
-      f'<svg xmlns="http://w3.org" viewBox="{viewbox}" '
-      f'style="{style} display:inline-block; vertical-align:-0.25em;">'
-      f"{paths}</svg>"
+  # Strip hardcoded width/height and inject inline emoji styling
+  svg = re.sub(r'(<svg[^>]*?)\s+(width|height)="[^"]*"', r"\1", svg)
+  svg = svg.replace(
+      "<svg",
+      f'<svg style="height:{size_em}em; width:auto; display:inline-block; vertical-align:-0.25em;"',
+      1,
   )
+  return svg
 
-ICON = svg_emoji("votic.svg", size_em=1.5, crop_to_icon=False)
+ICON = svg_emoji("votic.svg", size_em=1.5)
 
 ROOT = Path(__file__).parent
 COURSES_DIR = ROOT / "courses"
