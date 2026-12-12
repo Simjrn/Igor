@@ -16,12 +16,23 @@ def svg_emoji(svg_path: str, size_em: float = 1.2) -> str:
   with open(svg_path, "r", encoding="utf-8") as f:
     svg = f.read()
 
-  # Strip XML declarations or doctypes that break inline HTML
+  # Remove XML/DOCTYPE headers
   svg = re.sub(r"<\?xml.*?\?>|<!DOCTYPE.*?>", "", svg, flags=re.DOTALL).strip()
 
-  # Wrap in a sized inline span so it behaves like an emoji
+  # Strip hardcoded width/height on the root <svg> tag so it doesn't distort
+  svg = re.sub(
+      r'(<svg[^>]*?)\s+(width|height)="[^"]*"', r"\1", svg, count=2
+  )
+
+  # Force the <svg> to fill the square span proportionally
+  svg = svg.replace(
+      "<svg",
+      '<svg style="width:100%; height:100%; display:block;"',
+      1,
+  )
+
   return (
-      f'<span style="display:inline-flex; align-items:center; '
+      f'<span style="display:inline-flex; align-items:center; justify-content:center; '
       f"width:{size_em}em; height:{size_em}em; "
       f'vertical-align:-0.2em;">{svg}</span>'
   )
@@ -29,7 +40,6 @@ def svg_emoji(svg_path: str, size_em: float = 1.2) -> str:
 
 ICON = svg_emoji("votic.svg")
 st.markdown(f"Testing icon: {ICON} Hello!", unsafe_allow_html=True)
-
 
 
 ROOT = Path(__file__).parent
