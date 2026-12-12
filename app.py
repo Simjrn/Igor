@@ -9,6 +9,23 @@ from typing import Any
 
 import streamlit as st
 
+import base64
+import streamlit as st
+
+
+def svg_emoji(svg_path: str, size_em: float = 1.2) -> str:
+  with open(svg_path, "r", encoding="utf-8") as f:
+    b64 = base64.b64encode(f.read().encode("utf-8")).decode("utf-8")
+  return (
+      f'<img src="data:image/svg+xml;base64,{b64}" '
+      f'style="width:{size_em}em; height:{size_em}em; '
+      f'vertical-align:-0.2em; display:inline-block;" />'
+  )
+
+
+st.markdown(f"Status: {svg_emoji('Votic.svg')} Votic!", unsafe_allow_html=True)
+
+
 ROOT = Path(__file__).parent
 COURSES_DIR = ROOT / "courses"
 AUDIO_EXTENSIONS = (".mp3", ".wav", ".ogg", ".m4a", ".webm")
