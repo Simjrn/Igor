@@ -23,7 +23,7 @@ def svg_emoji(svg_path: str, size_em: float = 1.2) -> str:
   )
 
 
-st.markdown(f"Status: {svg_emoji('Votic.svg')} Votic!", unsafe_allow_html=True)
+st.markdown(f"Status: {svg_emoji('votic.svg')} Votic!", unsafe_allow_html=True)
 
 
 ROOT = Path(__file__).parent
