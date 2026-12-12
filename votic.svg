@@ -3,7 +3,7 @@
 <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="960" height="548" viewBox="0 960 548">
 <defs>
   <clipPath id="rounded-corners">
-    <rect x="0" y="0" width="960" height="548" rx="50" ry="50"/>
+    <rect x="0" y="0" width="960" height="548" rx="60" ry="60"/>
   </clipPath>
 </defs>
 <g clip-path="url(#rounded-corners)">
