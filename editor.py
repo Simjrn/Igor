@@ -117,7 +117,7 @@ def render_value(parent: Any, key: Any, path: tuple[Any, ...], label: str) -> No
                     st.write("")
                     if st.button("✕", key=stable_key(child_path, "remove"), help=f"Remove {child_key}"):
                         del value[child_key]
-                        st.rerun()
+                        st.rerun(scope="fragment")
 
             add_col, button_col = st.columns([4, 1])
             with add_col:
@@ -133,7 +133,7 @@ def render_value(parent: Any, key: Any, path: tuple[Any, ...], label: str) -> No
                         st.warning("That field already exists.")
                     else:
                         value[clean_key] = ""
-                        st.rerun()
+                        st.rerun(scope="fragment")
         return
 
     if isinstance(value, list):
@@ -145,7 +145,7 @@ def render_value(parent: Any, key: Any, path: tuple[Any, ...], label: str) -> No
                 render_list_item(value, index, path + (index,))
             if st.button("+ Add item", key=stable_key(path, "add_item")):
                 value.append(default_list_item(value, parent, key))
-                st.rerun()
+                st.rerun(scope="fragment")
         else:
             with st.expander(f"{label} ({len(value)} items)", expanded=False):
                 for index in range(len(value)):
@@ -157,10 +157,10 @@ def render_value(parent: Any, key: Any, path: tuple[Any, ...], label: str) -> No
                         st.write("")
                         if st.button("✕", key=stable_key(item_path, "remove"), help="Remove item"):
                             del value[index]
-                            st.rerun()
+                            st.rerun(scope="fragment")
                 if st.button("+ Add item", key=stable_key(path, "add_item")):
                     value.append(default_list_item(value, parent, key))
-                    st.rerun()
+                    st.rerun(scope="fragment")
         return
 
     parent[key] = render_scalar(value, label, path)
@@ -184,7 +184,7 @@ def render_list_item(items: list[Any], index: int, path: tuple[Any, ...]) -> Non
                 with right:
                     if st.button("✕", key=stable_key(child_path, "remove"), help=f"Remove {child_key}"):
                         del value[child_key]
-                        st.rerun()
+                        st.rerun(scope="fragment")
             add_col, button_col = st.columns([4, 1])
             with add_col:
                 new_key = st.text_input("New field name", key=stable_key(path, "new_field_name"), label_visibility="collapsed", placeholder="New field name")
@@ -199,7 +199,7 @@ def render_list_item(items: list[Any], index: int, path: tuple[Any, ...]) -> Non
                         st.warning("That field already exists.")
                     else:
                         value[clean_key] = ""
-                        st.rerun()
+                        st.rerun(scope="fragment")
     elif isinstance(value, list):
         render_value(items, index, path, label)
     else:
@@ -243,6 +243,7 @@ def add_unit(course: dict[str, Any]) -> None:
     })
 
 
+@st.fragment
 def render_course(course: dict[str, Any]) -> None:
     st.subheader("Course details")
     for key in list(course):
@@ -305,7 +306,7 @@ def render_course(course: dict[str, Any]) -> None:
                     )
                     if container.button("+ Add question", key=stable_key(("lesson", unit_index, lesson_index), "add_question")):
                         questions.append(question_template(qtype))
-                        st.rerun()
+                        st.rerun(scope="fragment")
             if st.button("+ Add lesson", key=stable_key(("unit", unit_index), "add_lesson")):
                 lessons.append({
                     "id": new_id(),
@@ -314,10 +315,10 @@ def render_course(course: dict[str, Any]) -> None:
                     "description": "",
                     "questions": [],
                 })
-                st.rerun()
+                st.rerun(scope="fragment")
     if st.button("+ Add unit", type="primary", key=stable_key(("course",), "add_unit")):
         add_unit(course)
-        st.rerun()
+        st.rerun(scope="fragment")
 
 
 def load_uploaded_course(uploaded_file: Any) -> None:
