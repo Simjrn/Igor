@@ -5,7 +5,7 @@ st.set_page_config(page_title="Igor · Course editor", page_icon="🐢", layout=
 st.title("Community Forum Feed")
 
 # Replace this with your actual Flarum forum URL (no trailing slash)
-FORUM_URL = "https://flarum.org"
+FORUM_URL = "https://igor.flarum.cloud"
 
 
 # Cache the API call for 60 seconds so your app stays fast
