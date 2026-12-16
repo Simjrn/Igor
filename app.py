@@ -19,9 +19,10 @@ def svg_emoji(svg_path: str, size_em: float = 1.4) -> str:
   # Remove XML declaration
   svg = re.sub(r"<\?xml.*?\?>", "", svg).strip()
 
+  width_em = size_em * 960 / 548
   svg = svg.replace(
       "<svg",
-      f'<svg style="height:{size_em}em; width:auto; max-width:100%; display:block;"',
+      f'<svg style="height:{size_em}em; width:{width_em:.3f}em; max-width:100%; display:block;"',
       1,
   )
   return svg
