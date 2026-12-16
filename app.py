@@ -19,16 +19,14 @@ def svg_emoji(svg_path: str, size_em: float = 1.4) -> str:
   # Remove XML declaration
   svg = re.sub(r"<\?xml.*?\?>", "", svg).strip()
 
-  # Strip hardcoded width/height and inject inline emoji styling
-  svg = re.sub(r'(<svg[^>]*?)\s+(width|height)="[^"]*"', r"\1", svg)
   svg = svg.replace(
       "<svg",
-      f'<svg style="height:{size_em}em; width:auto; display:inline-block; vertical-align:-0.25em;"',
+      f'<svg style="height:{size_em}em; width:auto; max-width:100%; display:block;"',
       1,
   )
   return svg
 
-ICON = svg_emoji("logo.svg", size_em=2)
+ICON = svg_emoji("logo.svg", size_em=0.8)
 
 ROOT = Path(__file__).parent
 COURSES_DIR = ROOT / "courses"
@@ -94,7 +92,7 @@ TEXT = {
     },
 }
 
-st.set_page_config(page_title="Igor · Language learning", page_icon="logo.svg", layout="centered")
+st.set_page_config(page_title="Igor · Language learning", page_icon="🐢", layout="centered")
 st.html("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
