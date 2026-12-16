@@ -154,6 +154,26 @@ def normalize(text: Any) -> str:
     return re.sub(r"[^\w]+", " ", value, flags=re.UNICODE).strip()
 
 
+def shuffled_match_options(options: list[Any], key: str) -> list[Any]:
+    state_key = f"{key}_option_order"
+    state = st.session_state.get(state_key)
+    if isinstance(state, dict) and state.get("source") == options:
+        return state["shuffled"]
+
+    shuffled = options.copy()
+    secrets.SystemRandom().shuffle(shuffled)
+    if len(shuffled) > 1 and shuffled == options:
+        different_index = next(
+            (i for i in range(1, len(options)) if options[i] != options[0]),
+            None,
+        )
+        if different_index is not None:
+            shuffled[0], shuffled[different_index] = shuffled[different_index], shuffled[0]
+
+    st.session_state[state_key] = {"source": options.copy(), "shuffled": shuffled}
+    return shuffled
+
+
 def audio_path(course: dict, question: dict) -> Path | None:
     folder = course["_path"] / "audio"
     if not folder.is_dir():
@@ -240,6 +260,7 @@ def render_question(course: dict, question: dict, number: int, total: int, t: di
             pairs = question.get("pairs", [])
             value = {}
             options = [pair.get("right", "") for pair in pairs]
+            options = shuffled_match_options(options, qkey)
             for i, pair in enumerate(pairs):
                 left = pair.get("left", "")
                 if qtype == "audio_match":
