@@ -368,4 +368,4 @@ render_app()
 st.markdown(f"Testing icon: {ICON} Hello!", unsafe_allow_html=True)
 
 with st.sidebar:
-  st.link_button("Open Community Forum", "https://freeflarum.com")
+  st.link_button("Open Community Forum", "https://igor-forum.streamlit.app")
