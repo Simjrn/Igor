@@ -2,8 +2,8 @@ import streamlit as st
 import requests
 
 st.set_page_config(page_title="Igor · Course editor", page_icon="🐢", layout="wide")
-st.link_button("Open Community Forum", "https://igor.flarum.cloud")
 st.title("Igor Forum Feed")
+st.link_button("Open Community Forum", "https://igor.flarum.cloud")
 
 # Replace this with your actual Flarum forum URL (no trailing slash)
 FORUM_URL = "https://igor.flarum.cloud"
