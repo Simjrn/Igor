@@ -28,7 +28,7 @@ def svg_emoji(svg_path: str, size_em: float = 1.4) -> str:
   )
   return svg
 
-ICON = svg_emoji("votic.svg", size_em=1.5)
+ICON = svg_emoji("logo.svg", size_em=2)
 
 ROOT = Path(__file__).parent
 COURSES_DIR = ROOT / "courses"
@@ -94,7 +94,7 @@ TEXT = {
     },
 }
 
-st.set_page_config(page_title="Igor · Language learning", page_icon="🐢", layout="centered")
+st.set_page_config(page_title="Igor · Language learning", page_icon="logo.svg", layout="centered")
 st.html("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
@@ -205,7 +205,7 @@ def feedback_sound(correct: bool, key: str) -> None:
 
 
 def header(t: dict) -> None:
-    st.html(f'<div class="igor-brand"><span class="igor-shell">🐢</span><span>Igor<div class="igor-sub">{t["tagline"]}</div></span></div>')
+    st.html(f'<div class="igor-brand"><span class="igor-shell">{ICON}</span><span>Igor<div class="igor-sub">{t["tagline"]}</div></span></div>')
     st.write("")
 
 
@@ -339,7 +339,7 @@ def render_app() -> None:
 
     for unit_index, unit in enumerate(units):
         st.markdown("<div style='height:20px'></div><hr style='border:0;border-top:2px solid #355344;margin:20px 0 24px'>", unsafe_allow_html=True)
-        st.markdown(f"### 🐢 {t['unit']} {unit_index + 1} · {unit.get('title', 'Unit')}")
+        st.markdown(f"### {ICON} {t['unit']} {unit_index + 1} · {unit.get('title', 'Unit')}", unsafe_allow_html=True)
         if unit.get("topic"):
             st.caption(unit["topic"])
         if unit.get("notes"):
